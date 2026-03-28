@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Privacy Policy — Panther Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;800;900&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#05050A;--black2:#0A0A12;--black3:#0F0F1A;
+  --panel:#12121F;--card:#16162A;
+  --violet:#7B2FBE;--violet2:#9B4FDE;--vivid:#B06EFF;--glow:#C084FF;
+  --gold:#D4AF37;--gold2:#F0D060;
+  --white:#F0ECF8;--muted:#7A7A9A;--faint:#3A3A55;
+  --border:rgba(123,47,190,0.25);--border2:rgba(123,47,190,0.5);
+  --glow-sm:0 0 12px rgba(176,110,255,0.3);
+  --glow-md:0 0 28px rgba(176,110,255,0.25), 0 0 60px rgba(123,47,190,0.15);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);color:var(--white);
+  font-size:16px;line-height:1.6;overflow-x:hidden;
+}
+.geo-bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(123,47,190,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(123,47,190,0.04) 1px, transparent 1px);background-size:60px 60px;pointer-events:none;}
+.geo-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123,47,190,0.12) 0%, transparent 60%);}
+
+/* NAV */
+nav{
+  position:relative;z-index:10;
+  background:rgba(5,5,10,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 max(2rem,calc(50% - 660px));
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:.1em;display:flex;align-items:center;gap:10px;}
+.nav-logo span{color:var(--vivid);}
+.nav-logo-claw{width:20px;height:20px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;}
+.claw-line{height:2px;background:linear-gradient(90deg,var(--violet2),var(--vivid));border-radius:2px;}
+.nav-back{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;display:flex;align-items:center;gap:6px;}
+.nav-back:hover{color:var(--vivid);}
+/* CONTENT */
+main{position:relative;z-index:1;padding:110px max(2rem, calc(50% - 660px)) 80px;min-height:100vh;}
+
+.legal-title{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:clamp(42px,6vw,72px);font-weight:900;
+  letter-spacing:-.02em;line-height:.95;
+  color:var(--white);margin-bottom:2rem;
+  border-bottom:1px solid var(--border);padding-bottom:1.5rem;
+}
+
+.legal-subtitle{font-size:14px;color:var(--muted);margin-bottom:3rem;}
+
+.legal-section{margin-bottom:3rem;}
+.legal-section h2{
+  font-size:20px;font-weight:700;color:var(--vivid);
+  margin-bottom:1rem;letter-spacing:.02em;
+}
+.legal-section h3{
+  font-size:15px;font-weight:600;color:var(--white);
+  margin-top:1.5rem;margin-bottom:.8rem;
+}
+.legal-section p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:1rem;}
+.legal-section ul{margin-left:1.5rem;margin-bottom:1rem;}
+.legal-section li{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:.5rem;}
+
+/* FOOTER */
+footer{
+  background:var(--black);border-top:1px solid var(--border);
+  padding:40px max(2rem, calc(50% - 660px));
+  text-align:center;font-size:12px;color:var(--faint);
+}
+
+@media(max-width:768px){
+  main{padding:80px 2rem 60px;}
+}
+</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-claw">
+      <div class="claw-line" style="width:14px;"></div>
+      <div class="claw-line" style="width:20px;"></div>
+      <div class="claw-line" style="width:10px;"></div>
+    </div>
+    PANTHER <span>DEV</span>
+  </a>
+  <a href="index.html" class="nav-back">← Back to Site</a>
+</nav>
+
+
+<main>
+  <h1 class="legal-title">Privacy Policy</h1>
+  <p class="legal-subtitle">Last updated: March 26, 2026</p>
+
+  <div class="legal-section">
+    <h2>1. Introduction</h2>
+    <p>Panther Dev ("we", "our", or "us") operates the website. This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our website and the choices you have associated with that data.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>2. Information Collection and Use</h2>
+    <h3>Types of Data Collected:</h3>
+    <ul>
+      <li><strong>Personal Data:</strong> While using our website, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you ("Personal Data"). This may include:
+        <ul style="margin-top:0.5rem;margin-left:1rem;">
+          <li>First name and last name</li>
+          <li>Email address</li>
+          <li>Phone number</li>
+          <li>Company name</li>
+          <li>Project description and requirements</li>
+          <li>Cookies and Usage Data</li>
+        </ul>
+      </li>
+      <li><strong>Usage Data:</strong> We may also collect information on how the website is accessed and used ("Usage Data"). This may include information such as your computer's IP address, browser type, browser version, pages you visit, and the time and date of your visit.</li>
+    </ul>
+  </div>
+
+  <div class="legal-section">
+    <h2>3. Use of Data</h2>
+    <p>Panther Dev uses the collected data for various purposes:</p>
+    <ul>
+      <li>To provide and maintain our website and services</li>
+      <li>To notify you about changes to our website or services</li>
+      <li>To allow you to participate in interactive features of our website when you choose to do so</li>
+      <li>To provide customer support</li>
+      <li>To gather analysis or valuable information so that we can improve our website and services</li>
+      <li>To monitor the usage of our website and services</li>
+      <li>To detect, prevent and address technical and security issues</li>
+    </ul>
+  </div>
+
+  <div class="legal-section">
+    <h2>4. Security of Data</h2>
+    <p>The security of your data is important to us, but remember that no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>5. Changes to This Privacy Policy</h2>
+    <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date at the top of this Privacy Policy.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>6. Cookies</h2>
+    <p>We use cookies and similar tracking technologies to track activity on our website and hold certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our website.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>7. Third-Party Services</h2>
+    <p>Our website uses Supabase for data storage and authentication. Supabase is subject to its own privacy policy. We are not responsible for the privacy practices of Supabase. We encourage you to review their privacy policy.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>8. Your Rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+      <li>Access the personal data we hold about you</li>
+      <li>Request correction of inaccurate data</li>
+      <li>Request deletion of your data</li>
+      <li>Object to the processing of your data</li>
+      <li>Request restriction of processing</li>
+    </ul>
+    <p>To exercise any of these rights, please contact us using the contact information below.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions about this Privacy Policy or our privacy practices, please <a href="contact.html" style="color:var(--vivid);text-decoration:none;">contact us</a>.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>10. Compliance</h2>
+    <p>This Privacy Policy is compliant with applicable data protection laws and regulations. If you are located in the European Economic Area (EEA), you have additional rights under the General Data Protection Regulation (GDPR).</p>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Panther Dev. All rights reserved.</p>
+</footer>
+</body>
+</html>

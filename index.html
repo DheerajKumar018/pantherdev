@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PANTHER DEV — Elite Freelance Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;800;900&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --black:    #05050A;
+  --black2:   #0A0A12;
+  --black3:   #0F0F1A;
+  --panel:    #12121F;
+  --card:     #16162A;
+  --violet:   #7B2FBE;
+  --violet2:  #9B4FDE;
+  --vivid:    #B06EFF;
+  --glow:     #C084FF;
+  --gold:     #D4AF37;
+  --gold2:    #F0D060;
+  --white:    #F0ECF8;
+  --muted:    #7A7A9A;
+  --faint:    #3A3A55;
+  --border:   rgba(123,47,190,0.25);
+  --border2:  rgba(123,47,190,0.5);
+  --glow-sm:  0 0 12px rgba(176,110,255,0.3);
+  --glow-md:  0 0 28px rgba(176,110,255,0.25), 0 0 60px rgba(123,47,190,0.15);
+  --glow-lg:  0 0 40px rgba(176,110,255,0.3), 0 0 100px rgba(123,47,190,0.2);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{
+  position:fixed;width:12px;height:12px;
+  background:var(--vivid);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  mix-blend-mode:screen;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(176,110,255,0.5);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all .12s ease;
+}
+
+/* ── GEOMETRIC PATTERN BG ── */
+.geo-bg{
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(123,47,190,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(123,47,190,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.geo-bg::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123,47,190,0.12) 0%, transparent 60%);
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(5,5,10,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:border-color .3s;
+}
+nav.lit{border-bottom-color:var(--border2);box-shadow:0 1px 0 rgba(176,110,255,0.1),var(--glow-sm);}
+
+.nav-logo{
+  font-family:'Cinzel',serif;
+  font-size:18px;font-weight:700;
+  color:var(--white);text-decoration:none;
+  letter-spacing:.12em;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo-claw{
+  width:22px;height:22px;
+  display:flex;flex-direction:column;gap:2px;align-items:flex-start;
+}
+.claw-line{height:2px;background:linear-gradient(90deg,var(--violet2),var(--vivid));border-radius:2px;}
+.claw-line:nth-child(1){width:16px;}
+.claw-line:nth-child(2){width:22px;}
+.claw-line:nth-child(3){width:12px;}
+.nav-logo span{color:var(--vivid);}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:0;
+  margin-left:auto;
+}.nav-links a{
+  font-size:12px;color:var(--muted);text-decoration:none;
+  letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+  padding:0 20px;height:68px;display:flex;align-items:center;
+  transition:color .2s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:20px;right:20px;
+  height:2px;background:var(--vivid);transform:scaleX(0);
+  transition:transform .2s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{transform:scaleX(1);}
+
+.nav-cta{
+  margin-left:12px;
+  background:transparent;
+  border:1px solid var(--border2);
+  color:var(--vivid) !important;
+  font-size:11px !important;
+  font-weight:500 !important;
+  letter-spacing:.12em !important;
+  padding:0 22px !important;
+  height:36px !important;min-height:36px;
+  display:inline-flex !important;align-items:center !important;
+  clip-path:polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition:background .2s,color .2s,box-shadow .2s !important;
+}
+.nav-cta:hover{
+  background:var(--violet) !important;
+  color:var(--white) !important;
+  box-shadow:var(--glow-sm) !important;
+}
+.nav-cta::after{display:none !important;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:110px max(2rem, calc(50% - 660px)) 80px;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+
+.hero-orb-1{
+  position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(123,47,190,0.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-orb-2{
+  position:absolute;left:-80px;bottom:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;width:100%;
+}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--vivid);font-weight:500;
+  margin-bottom:1.5rem;
+}
+.hero-eyebrow::before{
+  content:'';width:24px;height:1px;
+  background:linear-gradient(90deg,var(--violet),var(--vivid));
+}
+.hero-eyebrow::after{
+  content:'';width:24px;height:1px;
+  background:linear-gradient(90deg,var(--vivid),transparent);
+}
+
+h1{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:clamp(56px,7vw,96px);
+  font-weight:900;line-height:.93;
+  letter-spacing:-.02em;
+  margin-bottom:1.5rem;
+  color:var(--white);
+}
+h1 .line-accent{
+  display:block;
+  background:linear-gradient(90deg,var(--vivid),var(--glow),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+h1 .line-outline{
+  display:block;
+  -webkit-text-stroke:1.5px rgba(176,110,255,0.5);
+  color:transparent;
+}
+
+.hero-sub{
+  font-size:16px;color:var(--muted);
+  line-height:1.75;max-width:460px;margin-bottom:2.5rem;
+}
+
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:3rem;}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--violet),var(--violet2));
+  color:var(--white);font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 32px;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  text-decoration:none;border:none;cursor:none;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:box-shadow .25s,filter .25s;
+  box-shadow:var(--glow-sm);
+}
+.btn-primary:hover{box-shadow:var(--glow-md);filter:brightness(1.1);}
+
+.btn-ghost{
+  color:var(--muted);font-size:13px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 32px;
+  border:1px solid var(--border2);
+  text-decoration:none;cursor:none;
+  display:inline-flex;align-items:center;gap:10px;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:color .2s,border-color .2s,box-shadow .2s;
+}
+.btn-ghost:hover{color:var(--white);border-color:var(--vivid);box-shadow:var(--glow-sm);}
+
+.hero-stats{display:flex;gap:2.5rem;}
+.stat-val{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:36px;font-weight:900;
+  color:var(--white);letter-spacing:-.02em;line-height:1;
+}
+.stat-val span{color:var(--vivid);}
+.stat-lbl{font-size:11px;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+.stat-divider{width:1px;background:var(--border2);align-self:stretch;}
+
+/* Hero Right — vibranium card stack */
+.hero-right{position:relative;}
+
+.vib-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:4px;
+  box-shadow:var(--glow-sm);
+  position:relative;overflow:hidden;
+}
+.vib-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--vivid),var(--gold),var(--vivid),transparent);
+}
+
+.hero-card-main{padding:28px;}
+.hc-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.hc-title{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.hc-status{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--vivid);
+}
+.hc-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--vivid);
+  animation:pulse-dot 2s infinite;
+}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(176,110,255,0.4);}50%{opacity:.7;box-shadow:0 0 0 5px rgba(176,110,255,0);}}
+
+.project-list{display:flex;flex-direction:column;gap:10px;}
+.proj-item{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,0.02);
+  border:1px solid var(--border);
+  border-radius:3px;padding:12px 14px;
+  transition:border-color .2s,background .2s;
+}
+.proj-item:hover{border-color:var(--border2);background:rgba(123,47,190,0.05);}
+
+.proj-icon{
+  width:36px;height:36px;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.proj-info{flex:1;}
+.proj-name{font-size:13px;font-weight:500;color:var(--white);}
+.proj-type{font-size:11px;color:var(--muted);margin-top:1px;}
+.proj-badge{
+  font-size:9px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 10px;border-radius:2px;
+}
+.badge-active{background:rgba(155,79,222,0.15);color:var(--vivid);border:1px solid rgba(155,79,222,0.3);}
+.badge-review{background:rgba(212,175,55,0.12);color:var(--gold2);border:1px solid rgba(212,175,55,0.25);}
+.badge-new{background:rgba(30,215,120,0.1);color:#1ED778;border:1px solid rgba(30,215,120,0.25);}
+
+.hero-mini-card{
+  position:absolute;right:-32px;bottom:-28px;
+  width:190px;
+  animation:float 5s ease-in-out infinite;
+}
+.mini-inner{
+  background:var(--panel);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  padding:16px 18px;
+  box-shadow:var(--glow-md);
+}
+.mini-inner::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.mini-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+.mini-num{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:32px;font-weight:900;color:var(--white);line-height:1;
+}
+.mini-num span{color:var(--gold2);}
+.mini-sub{font-size:10px;color:var(--vivid);margin-top:4px;}
+
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+/* ── DIVIDER ── */
+.wakanda-divider{
+  display:flex;align-items:center;gap:0;
+  padding:0 max(2rem, calc(50% - 660px));
+  height:48px;
+  background:var(--black2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.wd-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:marquee-wd 22s linear infinite;
+}
+.wd-item{
+  display:flex;align-items:center;gap:14px;
+  padding:0 28px;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--faint);font-weight:500;
+}
+.wd-gem{
+  width:6px;height:6px;
+  background:var(--vivid);
+  transform:rotate(45deg);
+  flex-shrink:0;
+  box-shadow:0 0 6px var(--vivid);
+}
+@keyframes marquee-wd{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SECTION SHARED ── */
+section{padding:100px max(2rem, calc(50% - 660px));}
+
+.s-eye{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--vivid);font-weight:500;margin-bottom:14px;
+}
+.s-eye-gem{
+  width:8px;height:8px;background:var(--violet2);
+  transform:rotate(45deg);box-shadow:0 0 8px var(--vivid);
+}
+
+.s-title{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:clamp(38px,5vw,62px);
+  font-weight:900;letter-spacing:-.02em;line-height:.95;
+  color:var(--white);margin-bottom:1rem;
+}
+.s-title .acc{
+  background:linear-gradient(90deg,var(--vivid),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.s-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:500px;}
+
+/* ── SERVICES ── */
+#services{
+  background:var(--black2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.svc-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:56px;gap:24px;
+}
+
+.svc-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  box-shadow:var(--glow-sm);
+}
+
+.svc-card{
+  background:var(--panel);
+  padding:36px 30px;
+  position:relative;overflow:hidden;
+  transition:background .25s;
+  cursor:none;
+}
+.svc-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--violet),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.svc-card:hover{background:var(--card);}
+.svc-card:hover::after{opacity:1;}
+
+.svc-card.featured{
+  background:linear-gradient(135deg,rgba(123,47,190,0.3),rgba(123,47,190,0.1));
+  border:none;
+}
+.svc-card.featured::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(176,110,255,0.06),transparent);
+}
+
+.svc-num{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:11px;font-weight:700;letter-spacing:.2em;
+  color:var(--faint);margin-bottom:20px;
+}
+.svc-icon{
+  width:52px;height:52px;border-radius:3px;
+  background:rgba(123,47,190,0.15);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:22px;
+  box-shadow:inset 0 0 20px rgba(123,47,190,0.1);
+}
+.svc-name{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:22px;font-weight:800;letter-spacing:.01em;
+  color:var(--white);margin-bottom:10px;
+}
+.svc-card.featured .svc-name{color:var(--glow);}
+.svc-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:22px;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.svc-tag{
+  font-size:10px;font-weight:500;letter-spacing:.08em;
+  color:var(--vivid);background:rgba(123,47,190,0.12);
+  border:1px solid var(--border2);
+  padding:3px 10px;border-radius:2px;
+}
+.svc-card.featured .svc-tag{background:rgba(176,110,255,0.2);border-color:rgba(176,110,255,0.4);}
+
+.svc-arrow{
+  position:absolute;bottom:24px;right:28px;
+  font-size:18px;color:var(--faint);
+  transition:color .2s,transform .2s;
+}
+.svc-card:hover .svc-arrow{color:var(--vivid);transform:translate(3px,-3px);}
+
+/* ── HOW IT WORKS ── */
+#how-it-works{background:var(--black);}
+
+.hiw-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+
+.hiw-steps{display:flex;flex-direction:column;gap:0;}
+.hiw-step{
+  display:flex;gap:20px;
+  padding:28px 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.hiw-step:last-child{border-bottom:none;}
+
+.step-num{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:11px;font-weight:800;letter-spacing:.1em;
+  color:var(--black);background:var(--violet2);
+  width:36px;height:36px;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:2px;
+  box-shadow:0 0 12px rgba(155,79,222,0.4);
+}
+
+.step-content{}
+.step-title{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:20px;font-weight:800;
+  color:var(--white);margin-bottom:7px;letter-spacing:.01em;
+}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7;}
+
+.hiw-visual{position:relative;}
+.hiw-main{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  padding:30px;
+  box-shadow:var(--glow-md);
+  position:relative;overflow:hidden;
+}
+.hiw-main::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--violet),var(--vivid),var(--gold),var(--vivid),var(--violet));
+}
+.hiw-main-title{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:22px;
+}
+.hiw-prog-list{display:flex;flex-direction:column;gap:14px;}
+.hiw-prog{}
+.hiw-prog-row{display:flex;justify-content:space-between;margin-bottom:6px;}
+.hiw-prog-lbl{font-size:12px;color:var(--muted);}
+.hiw-prog-pct{font-size:12px;font-weight:500;color:var(--white);}
+.hiw-track{height:4px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden;}
+.hiw-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--vivid));}
+.hiw-fill.gold{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.hiw-fill.dim{background:var(--faint);}
+
+.hiw-floating{
+  position:absolute;left:-36px;bottom:-24px;
+  background:var(--panel);
+  border:1px solid var(--border2);
+  border-radius:4px;padding:16px 20px;
+  box-shadow:var(--glow-md);
+  animation:float 4s 1s ease-in-out infinite;
+  min-width:185px;
+}
+.hiw-floating::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+}
+.hf-icon{font-size:18px;margin-bottom:6px;}
+.hf-title{font-size:12px;font-weight:500;color:var(--white);margin-bottom:2px;}
+.hf-sub{font-size:10px;color:var(--muted);}
+
+/* ── REGISTER ── */
+#register{
+  background:var(--black2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.reg-layout{display:grid;grid-template-columns:1fr 1.7fr;gap:80px;align-items:start;}
+
+.reg-left{position:sticky;top:90px;}
+.reg-left .s-sub{margin-bottom:2rem;}
+
+.trust-list{display:flex;flex-direction:column;gap:0;}
+.trust-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+}
+.trust-item:last-child{border-bottom:none;}
+.trust-gem{
+  width:34px;height:34px;background:rgba(123,47,190,0.2);
+  border:1px solid var(--border2);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+  box-shadow:0 0 10px rgba(123,47,190,0.2);
+}
+.trust-ttl{font-size:13px;font-weight:500;color:var(--white);margin-bottom:2px;}
+.trust-dsc{font-size:11px;color:var(--muted);line-height:1.55;}
+
+/* FORM */
+.form-shell{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:4px;
+  box-shadow:var(--glow-md);
+  position:relative;overflow:hidden;
+}
+.form-shell::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--violet),var(--vivid),var(--gold),var(--vivid),var(--violet));
+}
+
+.form-header{
+  padding:28px 36px 24px;
+  border-bottom:1px solid var(--border);
+}
+.form-big-title{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:22px;font-weight:900;letter-spacing:.02em;
+  color:var(--white);margin-bottom:4px;
+}
+.form-sub-lbl{font-size:12px;color:var(--muted);}
+
+.form-body{padding:28px 36px 36px;}
+
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.f-grp{margin-bottom:20px;}
+.f-grp.full{grid-column:span 2;}
+
+label{
+  display:block;font-size:10px;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:7px;
+}
+
+input[type="text"],input[type="email"],input[type="tel"],input[type="password"],
+select,textarea{
+  width:100%;font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--white);
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border2);
+  border-radius:2px;padding:11px 14px;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+input::placeholder,textarea::placeholder{color:var(--faint);}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--vivid);
+  box-shadow:0 0 0 3px rgba(176,110,255,0.1);
+}
+textarea{resize:vertical;min-height:110px;line-height:1.65;}
+select{
+  appearance:none;cursor:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237A7A9A'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;
+}
+select option{background:var(--panel);color:var(--white);}
+
+.f-section-lbl{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--faint);margin:24px 0 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.f-section-lbl::after{content:'';flex:1;height:1px;background:var(--border);}
+
+.svc-checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.svc-chk{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 12px;
+  border:1px solid var(--border);border-radius:2px;
+  background:rgba(255,255,255,0.02);
+  cursor:none;transition:border-color .15s,background .15s;
+}
+.svc-chk:hover{border-color:var(--border2);background:rgba(123,47,190,0.06);}
+.svc-chk.on{border-color:var(--vivid);background:rgba(123,47,190,0.12);}
+.svc-chk input{display:none;}
+.chk-box{
+  width:14px;height:14px;border-radius:1px;
+  border:1.5px solid var(--faint);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:700;transition:background .15s,border-color .15s;
+}
+.svc-chk.on .chk-box{background:var(--violet2);border-color:var(--vivid);color:var(--white);}
+.chk-lbl{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.04em;}
+.svc-chk.on .chk-lbl{color:var(--vivid);}
+
+.budget-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.bgt-btn{
+  padding:10px 6px;text-align:center;
+  font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;
+  color:var(--muted);background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);border-radius:2px;
+  cursor:none;transition:all .15s;
+}
+.bgt-btn:hover{border-color:var(--border2);color:var(--vivid);}
+.bgt-btn.sel{border-color:var(--vivid);background:rgba(123,47,190,0.15);color:var(--vivid);box-shadow:0 0 10px rgba(155,79,222,0.2);}
+
+.form-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:28px;gap:20px;
+  padding-top:24px;border-top:1px solid var(--border);
+}
+.privacy{font-size:11px;color:var(--faint);line-height:1.6;max-width:220px;}
+.privacy a{color:var(--muted);}
+
+.btn-submit{
+  background:linear-gradient(135deg,var(--violet),var(--violet2));
+  color:var(--white);font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  padding:13px 32px;border:none;cursor:none;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  display:inline-flex;align-items:center;gap:8px;
+  transition:box-shadow .2s,filter .2s;
+  box-shadow:var(--glow-sm);
+}
+.btn-submit:hover{box-shadow:var(--glow-md);filter:brightness(1.1);}
+
+.success-panel{
+  display:none;
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 36px;text-align:center;
+  gap:16px;
+}
+.success-panel.show{display:flex;}
+.suc-gem{
+  width:64px;height:64px;
+  background:rgba(123,47,190,0.2);
+  border:1px solid var(--vivid);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  box-shadow:var(--glow-md);
+  animation:pulse-dot 2s infinite;
+}
+.suc-title{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:28px;font-weight:900;color:var(--white);letter-spacing:.02em;
+}
+.suc-title span{color:var(--vivid);}
+.suc-sub{font-size:13px;color:var(--muted);}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:0 max(2rem, calc(50% - 660px));
+}
+.foot-top{
+  display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;
+  border-bottom:1px solid var(--border);
+}
+.foot-col{padding:52px 28px;border-right:1px solid var(--border);}
+.foot-col:last-child{border-right:none;}
+
+.foot-logo{
+  font-family:'Cinzel',serif;font-size:18px;font-weight:700;
+  color:var(--white);text-decoration:none;letter-spacing:.1em;
+  display:flex;align-items:center;gap:10px;margin-bottom:10px;
+}
+.foot-logo span{color:var(--vivid);}
+.foot-tagline{font-size:12px;color:var(--faint);line-height:1.6;}
+
+.foot-col-title{
+  font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:20px;
+}
+.foot-links{display:flex;flex-direction:column;gap:12px;}
+.foot-links a{
+  font-size:13px;color:var(--muted);text-decoration:none;
+  display:flex;align-items:center;gap:7px;
+  transition:color .2s;
+}
+.foot-links a::before{
+  content:'';width:4px;height:4px;
+  background:var(--faint);transform:rotate(45deg);
+  transition:background .2s;flex-shrink:0;
+}
+.foot-links a:hover{color:var(--white);}
+.foot-links a:hover::before{background:var(--vivid);}
+
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 0;font-size:11px;color:var(--faint);
+}
+.admin-link a{
+  color:var(--faint);text-decoration:none;letter-spacing:.1em;
+  text-transform:uppercase;font-size:10px;font-weight:500;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 16px;border:1px solid var(--border);border-radius:2px;
+  transition:color .2s,border-color .2s,box-shadow .2s;
+}
+.admin-link a:hover{color:var(--vivid);border-color:var(--border2);box-shadow:var(--glow-sm);}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.1s;}.reveal.d2{transition-delay:.2s;}
+.reveal.d3{transition-delay:.3s;}.reveal.d4{transition-delay:.4s;}
+.reveal.d5{transition-delay:.5s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:980px){
+  .hero-inner,.hiw-layout,.reg-layout{grid-template-columns:1fr;gap:48px;}
+  .hero-right,.hiw-floating{display:none;}
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .foot-top{grid-template-columns:1fr 1fr;}
+  .foot-col:nth-child(2){border-right:none;}
+  .foot-col:nth-child(n+3){border-top:1px solid var(--border);}
+  .foot-col:nth-child(4){border-right:none;}
+  .reg-left{position:static;}
+}
+@media(max-width:640px){
+  nav{padding:0 1rem;height:56px;}
+  .nav-logo{font-size:14px;}
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:56px;
+    left:0;
+    right:0;
+    flex-direction:column;
+    background:rgba(5,5,10,0.98);
+    border-bottom:1px solid var(--border);
+    border-top:1px solid var(--border);
+    max-height:calc(100vh - 56px);
+    overflow-y:auto;
+    z-index:99;
+  }
+  .nav-links.show{display:flex;}
+  .nav-links a{
+    padding:14px 1.5rem !important;
+    height:auto !important;
+    font-size:12px;
+    border-bottom:1px solid rgba(123,47,190,0.1);
+  }
+  .nav-links a::after{display:none;}
+  .nav-cta{display:none;}
+  
+  /* Hamburger menu */
+  .nav-hamburger{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    cursor:pointer;
+    width:24px;
+    height:20px;
+  }
+  .hamburger-line{
+    width:100%;
+    height:2px;
+    background:var(--muted);
+    border-radius:1px;
+    transition:all .3s;
+  }
+  .nav-hamburger.open .hamburger-line:nth-child(1){transform:rotate(45deg) translate(8px,8px);}
+  .nav-hamburger.open .hamburger-line:nth-child(2){opacity:0;}
+  .nav-hamburger.open .hamburger-line:nth-child(3){transform:rotate(-45deg) translate(7px,-6px);}
+  
+  /* Other sections */
+  section{padding:60px 1rem;}
+  .hero{padding:90px 1rem 60px;}
+  h1{font-size:clamp(36px,8vw,56px);}
+  .s-title{font-size:clamp(24px,6vw,38px);}
+  .svc-grid{grid-template-columns:1fr;gap:1px;}
+  .hiw-layout,.reg-layout{grid-template-columns:1fr;gap:32px;}
+  .reg-left{position:static;}
+  .hero-inner{grid-template-columns:1fr;gap:32px;}
+  .form-body{padding:20px 24px;}
+  .f-row{grid-template-columns:1fr;gap:12px;}
+  .f-grp.full{grid-column:span 1;}
+  .svc-checks{grid-template-columns:1fr 1fr;}
+  .budget-grid{grid-template-columns:1fr 1fr;}
+  .foot-top{grid-template-columns:1fr;}
+  .foot-col{border-right:none !important;border-top:1px solid var(--border);}
+  .foot-col:first-child{border-top:none;}
+}
+
+@media(max-width:480px){
+  nav{height:52px;padding:0 0.75rem;}
+  .nav-logo{font-size:13px;}
+  .nav-links a{padding:12px 1rem !important;}
+  section{padding:50px 0.75rem;}
+  .hero{padding:80px 0.75rem 50px;}
+  h1{font-size:clamp(28px,7vw,42px);}
+  .s-title{font-size:clamp(20px,5vw,32px);}
+  .form-body{padding:16px 20px;}
+  .form-footer{flex-direction:column;gap:12px;}
+}
+/* ── ANIMATED SPACE SECTION ── */
+.animated-space-section{
+  background:linear-gradient(135deg,var(--black2) 0%,#1a0f35 50%,var(--black) 100%);
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px 30px;
+  min-height:320px;
+}
+
+.space-content{
+  position:relative;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1;
+}
+
+.space-orbs{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.orb{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(176,110,255,0.4),rgba(123,47,190,0.1));
+  border:1px solid rgba(176,110,255,0.2);
+  filter:blur(1px);
+}
+
+.orb-1{width:200px;height:200px;top:-40px;left:-60px;animation:orbit-1 20s ease-in-out infinite;box-shadow:0 0 40px rgba(176,110,255,0.3);}
+.orb-2{width:150px;height:150px;bottom:-30px;right:-50px;animation:orbit-2 25s ease-in-out infinite;box-shadow:0 0 30px rgba(212,175,55,0.2);}
+.orb-3{width:120px;height:120px;top:10%;right:-10px;animation:orbit-3 18s ease-in-out infinite;box-shadow:0 0 25px rgba(176,110,255,0.25);}
+.orb-4{width:160px;height:160px;bottom:0;left:5%;animation:orbit-4 22s ease-in-out infinite;box-shadow:0 0 35px rgba(123,47,190,0.2);}
+
+.space-particles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.particle{
+  position:absolute;
+  width:2px;height:2px;
+  background:var(--vivid);
+  border-radius:50%;
+  box-shadow:0 0 6px var(--vivid);
+  animation:float-particle 8s ease-in-out infinite;
+}
+
+.space-grid{
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(90deg,rgba(123,47,190,0.05) 1px,transparent 1px),linear-gradient(rgba(123,47,190,0.05) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  animation:grid-pulse 6s ease-in-out infinite;
+}
+
+.space-text{
+  position:relative;
+  z-index:2;
+  text-align:center;
+  max-width:450px;
+}
+
+.space-text .s-eye{
+  margin-bottom:0.8rem;
+  justify-content:center;
+}
+
+.space-text .s-title{
+  font-size:clamp(28px,3vw,40px);
+  margin-bottom:0.8rem;
+  line-height:.95;
+}
+
+.space-text .s-sub{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+@keyframes orbit-1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(25px,-30px) scale(1.08);}}
+@keyframes orbit-2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-30px,25px) scale(1.1);}}
+@keyframes orbit-3{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-25px,-20px) scale(1.07);}}
+@keyframes orbit-4{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(20px,25px) scale(1.09);}}
+@keyframes float-particle{0%,100%{opacity:0;transform:translate(0,0);}50%{opacity:1;transform:translate(20px,-50px);}}
+@keyframes grid-pulse{0%,100%{opacity:.08;}50%{opacity:.2;}}
+
+/* Responsive */
+@media(max-width:1024px){
+  .animated-space-section{
+    min-height:280px;
+    padding:28px;
+  }
+}
+
+@media(max-width:768px){
+  .animated-space-section{
+    min-height:240px;
+    padding:24px;
+  }
+  .orb-1{width:140px;height:140px;}
+  .orb-2{width:100px;height:100px;}
+  .orb-3{width:80px;height:80px;}
+  .orb-4{width:120px;height:120px;}
+  .space-text .s-title{font-size:24px;}
+  .space-text .s-sub{font-size:11px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+<div class="geo-bg"></div>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-claw">
+      <div class="claw-line"></div>
+      <div class="claw-line"></div>
+      <div class="claw-line"></div>
+    </div>
+    PANTHER <span>DEV</span>
+  </a>
+  <div class="nav-links" id="navMenu">
+    <a href="#services" onclick="closeNav()">Services</a>
+    <a href="#how-it-works" onclick="closeNav()">Process</a>
+    <a href="#register" onclick="closeNav()">Register</a>
+    <a href="client-login.html">Client Login</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="nav-hamburger" id="navToggle" onclick="toggleNav()">
+    <div class="hamburger-line"></div>
+    <div class="hamburger-line"></div>
+    <div class="hamburger-line"></div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+  <div class="hero-inner">
+
+    <div style="animation:fadeUp .8s ease both;">
+      <div class="hero-eyebrow">Elite Digital Studio</div>
+      <h1>
+        <span>WE BUILD</span>
+        <span class="line-accent">LEGENDARY</span>
+        <span class="line-outline">PRODUCTS.</span>
+      </h1>
+      <p class="hero-sub">Precision-engineered digital products forged in the dark. From web apps to mobile platforms — we craft with ferocity and finish with elegance.</p>
+      <div class="hero-actions">
+        <a href="#register" class="btn-primary">◆ START YOUR PROJECT</a>
+        <a href="#services" class="btn-ghost">EXPLORE SERVICES ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-right" style="animation:fadeUp .8s .15s ease both;">
+      <div class="vib-card hero-card-main">
+        <div class="hc-header">
+          <span class="hc-title">Active Projects</span>
+          <div class="hc-status"><div class="hc-dot"></div>3 Live</div>
+        </div>
+        <div class="project-list">
+          <div class="proj-item">
+            <div class="proj-icon" style="background:rgba(123,47,190,0.2);">🌐</div>
+            <div class="proj-info">
+              <div class="proj-name">E-Commerce Platform</div>
+              <div class="proj-type">Web Development</div>
+            </div>
+            <div class="proj-badge badge-active">Active</div>
+          </div>
+          <div class="proj-item">
+            <div class="proj-icon" style="background:rgba(212,175,55,0.12);">📱</div>
+            <div class="proj-info">
+              <div class="proj-name">Fintech Mobile App</div>
+              <div class="proj-type">React Native</div>
+            </div>
+            <div class="proj-badge badge-review">Review</div>
+          </div>
+          <div class="proj-item">
+            <div class="proj-icon" style="background:rgba(30,215,120,0.08);">🤖</div>
+            <div class="proj-info">
+              <div class="proj-name">AI Dashboard</div>
+              <div class="proj-type">AI &amp; Automation</div>
+            </div>
+            <div class="proj-badge badge-new">New</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-mini-card">
+        <div class="mini-inner">
+          <div class="mini-lbl">This Month</div>
+          <div class="mini-num"><span>↑</span>18</div>
+          <div class="mini-sub">Projects completed</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="wakanda-divider">
+  <div class="wd-track">
+    <span class="wd-item"><span class="wd-gem"></span>Web Development</span>
+    <span class="wd-item"><span class="wd-gem"></span>Mobile Apps</span>
+    <span class="wd-item"><span class="wd-gem"></span>UI / UX Design</span>
+    <span class="wd-item"><span class="wd-gem"></span>E-Commerce</span>
+    <span class="wd-item"><span class="wd-gem"></span>IOT PROJECTS</span>
+    <span class="wd-item"><span class="wd-gem"></span>AI Integration</span>
+    <span class="wd-item"><span class="wd-gem"></span>Brand Identity</span>
+    <span class="wd-item"><span class="wd-gem"></span>Backend Engineering</span>
+    <span class="wd-item"><span class="wd-gem"></span>Web Development</span>
+    <span class="wd-item"><span class="wd-gem"></span>Mobile Apps</span>
+    <span class="wd-item"><span class="wd-gem"></span>UI / UX Design</span>
+    <span class="wd-item"><span class="wd-gem"></span>E-Commerce</span>
+    <span class="wd-item"><span class="wd-gem"></span>AI Integration</span>
+    <span class="wd-item"><span class="wd-gem"></span>Brand Identity</span>
+    <span class="wd-item"><span class="wd-gem"></span>Backend Engineering</span>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="svc-header reveal">
+    <div>
+      <div class="s-eye"><div class="s-eye-gem"></div>Arsenal of Skills</div>
+      <div class="s-title">What We<br><span class="acc">Forge</span></div>
+    </div>
+    <a href="#register" class="btn-primary" style="flex-shrink:0;">◆ REQUEST SERVICE</a>
+  </div>
+  <div class="svc-grid">
+
+    <div class="svc-card reveal d1">
+      <div class="svc-num">01 — WEB</div>
+      <div class="svc-icon">🌐</div>
+      <div class="svc-name">Web Design &amp; Dev</div>
+      <div class="svc-desc">Razor-sharp websites and web apps built with modern frameworks. Landing pages to complex SaaS platforms — engineered to convert.</div>
+      <div class="svc-tags"><span class="svc-tag">React</span><span class="svc-tag">Next.js</span><span class="svc-tag">Node.js</span></div>
+      <span class="svc-arrow">↗</span>
+    </div>
+
+    <div class="svc-card featured reveal d2">
+      <div class="svc-num">02 — MOBILE</div>
+      <div class="svc-icon">📱</div>
+      <div class="svc-name">Mobile App Dev</div>
+      <div class="svc-desc">Native-grade apps on iOS &amp; Android. Cross-platform without the compromise. Built to perform at every scale.</div>
+      <div class="svc-tags"><span class="svc-tag">iOS</span><span class="svc-tag">Android</span><span class="svc-tag">React Native</span></div>
+      <span class="svc-arrow">↗</span>
+    </div>
+
+    <div class="svc-card reveal d3">
+      <div class="svc-num">03 — DESIGN</div>
+      <div class="svc-icon">🎨</div>
+      <div class="svc-name">Brand &amp; UI Design</div>
+      <div class="svc-desc">Visual identities and design systems with purpose. Not just beautiful — strategic, memorable, and built to scale.</div>
+      <div class="svc-tags"><span class="svc-tag">Figma</span><span class="svc-tag">Branding</span><span class="svc-tag">Systems</span></div>
+      <span class="svc-arrow">↗</span>
+    </div>
+
+    <div class="svc-card reveal d1">
+      <div class="svc-num">04 — BACKEND</div>
+      <div class="svc-icon">⚙️</div>
+      <div class="svc-name">Backend &amp; APIs</div>
+      <div class="svc-desc">Scalable server architecture, REST &amp; GraphQL APIs, database design. The invisible engine powering everything.</div>
+      <div class="svc-tags"><span class="svc-tag">Python</span><span class="svc-tag">PostgreSQL</span><span class="svc-tag">AWS</span></div>
+      <span class="svc-arrow">↗</span>
+    </div>
+
+    <div class="svc-card reveal d2">
+      <div class="svc-num">05 — IOT</div>
+      <div class="svc-icon">📡</div>
+      <div class="svc-name">Internet Of Things</div>
+      <div class="svc-desc">Smart devices, connected ecosystems, and real-time data. We build IoT solutions that work—from sensors to cloud, edge to enterprise.</div>
+      <span class="svc-arrow">↗</span>
+    </div>
+
+    <div class="svc-card reveal d2">
+      <div class="svc-num">06 — COMMERCE</div>
+      <div class="svc-icon">🛒</div>
+      <div class="svc-name">E-Commerce</div>
+      <div class="svc-desc">Custom stores engineered to sell. Smooth checkout, smart inventory, conversion-obsessed UX. Revenue is the mission.</div>
+      <div class="svc-tags"><span class="svc-tag">Shopify</span><span class="svc-tag">WooCommerce</span><span class="svc-tag">Custom</span></div>
+      <span class="svc-arrow">↗</span>
+    </div>
+
+    <div class="svc-card reveal d3">
+      <div class="svc-num">07 — AI</div>
+      <div class="svc-icon">🤖</div>
+      <div class="svc-name">AI &amp; Automation</div>
+      <div class="svc-desc">Weave intelligence into your product. Chatbots, pipelines, automation workflows — making your product smarter, relentlessly.</div>
+      <div class="svc-tags"><span class="svc-tag">OpenAI</span><span class="svc-tag">LangChain</span><span class="svc-tag">n8n</span></div>
+      <span class="svc-arrow">↗</span>
+    </div>
+    <div class="svc-card reveal d3">
+      <div class="svc-num">08 — BLOCKCHAIN</div>
+      <div class="svc-icon">⛓️</div>
+      <div class="svc-name">Blockchain & Web3</div>
+      <div class="svc-desc">Smart contracts, DApps, and decentralized solutions. We build secure, scalable blockchain products from concept to mainnet deployment.</div>
+      <div class="svc-tags"><span class="svc-tag">Solidity</span><span class="svc-tag">Web3.js</span><span class="svc-tag">Ethereum</span></div>
+      <span class="svc-arrow">↗</span>
+    </div>
+
+    <!-- ── ANIMATED INNOVATION SPACE ── -->
+    <div class="animated-space-section">
+      <div class="space-content">
+        <div class="space-orbs">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <div class="orb orb-4"></div>
+        </div>
+        
+        <div class="space-particles">
+          <div class="particle p-1"></div>
+          <div class="particle p-2"></div>
+          <div class="particle p-3"></div>
+          <div class="particle p-4"></div>
+          <div class="particle p-5"></div>
+          <div class="particle p-6"></div>
+          <div class="particle p-7"></div>
+          <div class="particle p-8"></div>
+          <div class="particle p-9"></div>
+          <div class="particle p-10"></div>
+        </div>
+        
+        <div class="space-grid"></div>
+        
+        <div class="space-text reveal">
+          <div class="s-eye"><div class="s-eye-gem"></div>Innovation Space</div>
+          <h2 class="s-title">Where Ideas<br>Meet<br><span class="acc">Execution</span></h2>
+          <p class="s-sub">From concept to production. We don't just build—we transform visions into market-ready products that move the needle.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ── HOW IT WORKS ── -->
+<section id="how-it-works">
+  <div class="hiw-layout">
+    <div>
+      <div class="reveal">
+        <div class="s-eye"><div class="s-eye-gem"></div>The Process</div>
+        <div class="s-title">From Brief<br>to <span class="acc">Battle-Ready.</span></div>
+        <p class="s-sub" style="margin-bottom:2.5rem;">A transparent, disciplined process. No ambiguity. No delays. Just precision from first call to final launch.</p>
+      </div>
+      <div class="hiw-steps">
+        <div class="hiw-step reveal d1">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <div class="step-title">Register &amp; Brief Us</div>
+            <div class="step-desc">Create your client account and fill in your project details — the vision, goals, timeline, and budget. We read every word.</div>
+          </div>
+        </div>
+        <div class="hiw-step reveal d2">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <div class="step-title">We Scope &amp; Propose</div>
+            <div class="step-desc">Within 24 hours our team sends a crisp scope document, fixed-price quote, and a confirmed start date. No guesswork.</div>
+          </div>
+        </div>
+        <div class="hiw-step reveal d3">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <div class="step-title">We Build — You See It Live</div>
+            <div class="step-desc">Development begins. Weekly updates, milestone demos on a live staging URL. You stay in control without micromanaging.</div>
+          </div>
+        </div>
+        <div class="hiw-step reveal d4">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <div class="step-title">Launch &amp; Full Handover</div>
+            <div class="step-desc">We deploy, transfer all code and assets, and stand by for 30 days post-launch. You own everything outright.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hiw-visual reveal d2">
+      <div class="hiw-main">
+        <div class="hiw-main-title">Project Status — Live</div>
+        <div class="hiw-prog-list">
+          <div class="hiw-prog">
+            <div class="hiw-prog-row"><span class="hiw-prog-lbl">Discovery &amp; Design</span><span class="hiw-prog-pct">100%</span></div>
+            <div class="hiw-track"><div class="hiw-fill gold" style="width:100%"></div></div>
+          </div>
+          <div class="hiw-prog">
+            <div class="hiw-prog-row"><span class="hiw-prog-lbl">Frontend Development</span><span class="hiw-prog-pct">78%</span></div>
+            <div class="hiw-track"><div class="hiw-fill" style="width:78%"></div></div>
+          </div>
+          <div class="hiw-prog">
+            <div class="hiw-prog-row"><span class="hiw-prog-lbl">Backend &amp; APIs</span><span class="hiw-prog-pct">55%</span></div>
+            <div class="hiw-track"><div class="hiw-fill" style="width:55%"></div></div>
+          </div>
+          <div class="hiw-prog">
+            <div class="hiw-prog-row"><span class="hiw-prog-lbl">Testing &amp; QA</span><span class="hiw-prog-pct">10%</span></div>
+            <div class="hiw-track"><div class="hiw-fill dim" style="width:10%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="hiw-floating">
+        <div class="hf-icon">◆</div>
+        <div class="hf-title">Milestone unlocked</div>
+        <div class="hf-sub">Design phase approved by client</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ── REGISTER ── -->
+<section id="register">
+  <div class="reg-layout">
+
+    <div class="reg-left reveal">
+      <div class="s-eye"><div class="s-eye-gem"></div>Client Portal</div>
+      <div class="s-title">Claim Your<br><span class="acc">Project.</span></div>
+      <p class="s-sub">Register and drop your brief. We'll reach back within 24 hours with a battle plan and a fixed price.</p>
+      <div class="trust-list" style="margin-top:2rem;">
+        <div class="trust-item">
+          <div class="trust-gem">🔒</div>
+          <div>
+            <div class="trust-ttl">Private &amp; Encrypted</div>
+            <div class="trust-dsc">Your submission is confidential. Only our team views your project details — never shared.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-gem">⚡</div>
+          <div>
+            <div class="trust-ttl">24-Hour Response</div>
+            <div class="trust-dsc">Every brief gets a personal response within one business day. Guaranteed.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-gem">◆</div>
+          <div>
+            <div class="trust-ttl">No Obligation</div>
+            <div class="trust-dsc">Registering costs nothing. You're starting a conversation, not signing a contract.</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-gem">👁</div>
+          <div>
+            <div class="trust-ttl">Admin-Only View</div>
+            <div class="trust-dsc">All client briefs are reviewed in a private, secured admin dashboard — every request seen personally.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal d2">
+      <div class="form-shell">
+
+        <div id="success-panel" class="success-panel">
+          <div class="suc-gem">◆</div>
+          <div class="suc-title">PROJECT <span>RECEIVED</span></div>
+          <div class="suc-sub">Our team will reach out within 24 hours. Watch your inbox.</div>
+        </div>
+
+        <div id="form-wrap">
+          <div class="form-header">
+            <div class="form-big-title">◆ REGISTER YOUR PROJECT</div>
+            <div class="form-sub-lbl">Create your client account and tell us what you want to build.</div>
+          </div>
+          <div class="form-body">
+            <form id="bp-form" onsubmit="handleSub(event)">
+              <div class="f-row">
+                <div class="f-grp">
+                  <label>First Name</label>
+                  <input type="text" placeholder="Dhee" required/>
+                </div>
+                <div class="f-grp">
+                  <label>Last Name</label>
+                  <input type="text" placeholder="K" required/>
+                </div>
+                <div class="f-grp">
+                  <label>Email Address</label>
+                  <input type="email" placeholder="Dhee@company.io" required/>
+                </div>
+                <div class="f-grp">
+                  <label>Phone Number</label>
+                  <input type="tel" placeholder="+91 9XXXXXXXXX" required/>
+                </div>
+                <div class="f-grp">
+                  <label>Company / Startup</label>
+                  <input type="text" placeholder="Acme Corp (optional)"/>
+                </div>
+                <div class="f-grp">
+                  <label>Expected Timeline</label>
+                  <select required>
+                    <option value="" disabled selected>Select timeline</option>
+                    <option>Under 1 month</option>
+                    <option>1 – 3 months</option>
+                    <option>3 – 6 months</option>
+                    <option>6+ months</option>
+                    <option>Flexible</option>
+                  </select>
+                </div>
+                <div class="f-grp full">
+                  <label>Create Password</label>
+                  <input type="password" placeholder="Min. 8 characters" required minlength="8"/>
+                </div>
+              </div>
+
+              <div class="f-section-lbl">Type of Project</div>
+              <div class="svc-checks">
+                <div class="svc-chk" onclick="togChk(this)"><input type="checkbox"/><div class="chk-box"></div><span class="chk-lbl">Web Dev</span></div>
+                <div class="svc-chk" onclick="togChk(this)"><input type="checkbox"/><div class="chk-box"></div><span class="chk-lbl">Mobile App</span></div>
+                <div class="svc-chk" onclick="togChk(this)"><input type="checkbox"/><div class="chk-box"></div><span class="chk-lbl">UI Design</span></div>
+                <div class="svc-chk" onclick="togChk(this)"><input type="checkbox"/><div class="chk-box"></div><span class="chk-lbl">Backend</span></div>
+                <div class="svc-chk" onclick="togChk(this)"><input type="checkbox"/><div class="chk-box"></div><span class="chk-lbl">E-Commerce</span></div>
+                <div class="svc-chk" onclick="togChk(this)"><input type="checkbox"/><div class="chk-box"></div><span class="chk-lbl">AI / Automation</span></div>
+              </div>
+
+              <div class="f-section-lbl">Project Description</div>
+              <div class="f-grp">
+                <label>What are you building? Who is it for? What problem does it solve?</label>
+                <textarea placeholder="E.g. A marketplace app for local artisans to sell handmade goods. Need clean UI, seller dashboard, payment integration, admin panel..." required></textarea>
+              </div>
+
+              <div class="form-foot">
+                <p class="privacy">By submitting you agree to our <a href="privacy-policy.html">Privacy Policy</a>. Your data is never shared.</p>
+                <button type="submit" class="btn-submit" id="sub-btn">◆ SUBMIT PROJECT</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="foot-top">
+    <div class="foot-col">
+      <a href="#" class="foot-logo">
+        <div class="nav-logo-claw" style="width:18px;height:18px;">
+          <div class="claw-line" style="width:14px;"></div>
+          <div class="claw-line" style="width:18px;"></div>
+          <div class="claw-line" style="width:10px;"></div>
+        </div>
+        PANTHER <span>DEV</span>
+      </a>
+      <div class="foot-tagline">Elite freelance studio.<br>Chennai, India — Operating Worldwide.</div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-title">◆ Services</div>
+      <div class="foot-links">
+        <a href="#">Web Development</a>
+        <a href="#">Mobile Apps</a>
+        <a href="#">UI/UX Design</a>
+        <a href="#">E-Commerce</a>
+        <a href="#">AI &amp; Automation</a>
+        <a href="#">Internet Of Things</a>
+        <a href="#">Blockchain</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-title">◆ Company</div>
+      <div class="foot-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <div class="foot-col-title">◆ Legal</div>
+      <div class="foot-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+<div class="foot-bottom">
+  <span>© 2026 Panther Dev. All rights reserved.</span>
+  <div class="admin-link">
+    <a href="admin.html">◆ ADMIN PANEL</a>
+  </div>
+  
+</div>
+
+<style>
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+/* Custom cursor */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.svc-chk,.bgt-btn,.proj-item,.svc-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='rgba(176,110,255,.8)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';ring.style.width='36px';ring.style.height='36px';ring.style.borderColor='rgba(176,110,255,.5)';});
+});
+
+/* Nav */
+const nb=document.getElementById('navbar');
+window.addEventListener('scroll',()=>nb.classList.toggle('lit',scrollY>20));
+
+/* Scroll reveal */
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+/* Checkboxes */
+function togChk(el){el.classList.toggle('on');const cb=el.querySelector('input');cb.checked=!cb.checked;el.querySelector('.chk-box').textContent=cb.checked?'✓':'';}
+
+/* Budget */
+/* Submit */
+const SUPABASE_URL = 'https://efwsmkmlpwjeacpwbtym.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmd3Nta21scHdqZWFjcHdidHltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNzY4ODgsImV4cCI6MjA4OTg1Mjg4OH0.ui0fJf157YiFfetKAhLcKKNKrSYQaMxPLA7n_jJI03Y';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+async function handleSub(e){
+  e.preventDefault();
+  const form = document.getElementById('bp-form');
+  const btn = document.getElementById('sub-btn');
+  
+  // Get selected services
+  const services = Array.from(document.querySelectorAll('.svc-chk.on'))
+    .map(el => el.querySelector('.chk-lbl').textContent);
+    
+  const clientData = {
+    first_name: form.querySelectorAll('input[type="text"]')[0].value,
+    last_name: form.querySelectorAll('input[type="text"]')[1].value,
+    email: form.querySelector('input[type="email"]').value,
+    phone: form.querySelector('input[type="tel"]').value || '',
+    company: form.querySelectorAll('input[type="text"]')[2].value || '',
+    timeline: form.querySelector('select').value,
+    password: form.querySelector('input[type="password"]').value,
+    services: services,
+    description: form.querySelector('textarea').value,
+    status: 'pending',
+    created_at: new Date().toISOString()
+  };
+  
+  btn.textContent = '◆ FORGING...';
+  btn.disabled = true;
+  
+  try {
+    const { data, error } = await sb.from('clients').insert([clientData]);
+    
+    if (error) {
+      console.error('Error saving:', error);
+      alert('Error submitting. Please try again.');
+      btn.textContent = '◆ SUBMIT PROJECT';
+      btn.disabled = false;
+      return;
+    }
+    
+    console.log('Client registered:', data);
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('success-panel').classList.add('show');
+    form.reset();
+  } catch(e) {
+    console.error('Exception:', e);
+    alert('Connection error. Please try again.');
+    btn.textContent = '◆ SUBMIT PROJECT';
+    btn.disabled = false;
+  }
+}
+
+/* ── CONTACTS FUNCTIONALITY ── */
+let allContacts=[], activeContactFilter='all';
+
+function showSection(section){
+  document.getElementById('clients-section').style.display=section==='clients'?'block':'none';
+  document.getElementById('contacts-section').style.display=section==='contacts'?'block':'none';
+  
+  // Update sidebar active state
+  document.querySelectorAll('.sb-link').forEach(link=>link.classList.remove('active'));
+  event.target.closest('.sb-link')?.classList.add('active');
+  
+  if(section==='contacts') loadContacts();
+}
+
+async function loadContacts(){
+  document.getElementById('contacts-table-body').innerHTML='<div class="loading-row"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>';
+  try{
+    const {data,error}=await sb.from('contact_messages').select('*').order('created_at',{ascending:false});
+    if(error) throw error;
+    allContacts=data||[];
+    updateContactStats();
+    renderContactsTable(allContacts);
+  } catch(e){
+    console.error('Error loading contacts:',e);
+    document.getElementById('contacts-table-body').innerHTML='<div class="loading-row" style="color:var(--muted);font-size:13px;">⚠ Could not load messages.</div>';
+  }
+}
+
+function updateContactStats(){
+  document.getElementById('c-total').textContent=allContacts.length;
+  document.getElementById('c-new').textContent=allContacts.filter(c=>c.status==='new').length;
+  document.getElementById('c-progress').textContent=allContacts.filter(c=>c.status==='in_progress').length;
+  document.getElementById('c-resolved').textContent=allContacts.filter(c=>c.status==='resolved').length;
+}
+
+const contactPillMap={
+  new:{cls:'pill-contact-new',dot:'var(--gold2)',txt:'New'},
+  in_progress:{cls:'pill-contact-progress',dot:'var(--vivid)',txt:'In Progress'},
+  resolved:{cls:'pill-contact-resolved',dot:'var(--success)',txt:'Resolved'},
+};
+
+function renderContactsTable(contacts){
+  const body=document.getElementById('contacts-table-body');
+  const empty=document.getElementById('contacts-empty');
+  if(!contacts.length){body.innerHTML='';empty.classList.add('show');return;}
+  empty.classList.remove('show');
+  body.innerHTML=contacts.map(c=>{
+    const p=contactPillMap[c.status]||contactPillMap.new;
+    const msg=(c.message||'').substring(0,40)+(c.message.length>40?'...':'');
+    const dt=new Date(c.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'});
+    return `<div class="table-row" onclick="openContactModal('${c.id}')">
+      <div class="td name">${escHtml(c.first_name)} ${escHtml(c.last_name)}<br><span style="font-size:11px;color:var(--muted);font-weight:400;">${dt}</span></div>
+      <div class="td email">${escHtml(c.email)}</div>
+      <div class="td" style="font-size:12px;"><strong>${escHtml(c.subject)}</strong></div>
+      <div class="td" style="font-size:12px;">${escHtml(c.company||'—')}</div>
+      <div class="td" style="font-size:12px;color:var(--faint);">${escHtml(msg)}</div>
+      <div class="td" style="font-size:12px;">${dt}</div>
+      <div class="td"><span class="status-pill ${p.cls}"><span class="pill-dot" style="background:${p.dot};"></span>${p.txt}</span></div>
+      <div class="td"><button class="view-btn" onclick="event.stopPropagation();openContactModal('${c.id}')">View →</button></div>
+    </div>`;
+  }).join('');
+}
+
+let currentContactId=null;
+
+function openContactModal(id){
+  const c=allContacts.find(x=>x.id===id);if(!c)return;
+  currentContactId=id;
+  
+  document.getElementById('contact-m-name').textContent=c.first_name+' '+c.last_name;
+  document.getElementById('contact-m-email').textContent=c.email;
+  document.getElementById('contact-m-phone').textContent=c.phone||'—';
+  document.getElementById('contact-m-company').textContent=c.company||'—';
+  document.getElementById('contact-m-subject').textContent=c.subject;
+  document.getElementById('contact-m-date').textContent=new Date(c.created_at).toLocaleString('en-IN');
+  document.getElementById('contact-m-message').textContent=c.message||'No message provided.';
+  document.getElementById('contact-m-status-select').value=c.status||'new';
+  document.getElementById('contact-save-ok').classList.remove('show');
+  
+  document.getElementById('contact-modal').classList.add('open');
+}
+
+function closeContactModal(){
+  document.getElementById('contact-modal').classList.remove('open');
+  currentContactId=null;
+}
+
+async function saveContactStatus(){
+  if(!currentContactId)return;
+  const newStatus=document.getElementById('contact-m-status-select').value;
+  try{
+    const {error}=await sb.from('contact_messages').update({status:newStatus}).eq('id',currentContactId);
+    if(error)throw error;
+    const idx=allContacts.findIndex(c=>c.id===currentContactId);
+    if(idx>-1)allContacts[idx].status=newStatus;
+    updateContactStats();applyContactFilters();
+    document.getElementById('contact-save-ok').classList.add('show');
+    setTimeout(()=>document.getElementById('contact-save-ok').classList.remove('show'),2500);
+  }catch(e){alert('Failed to save status.');}
+}
+
+function setContactFilter(btn,status){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  activeContactFilter=status;
+  applyContactFilters();
+}
+
+function applyContactFilters(){
+  const q=document.getElementById('contact-search').value.toLowerCase();
+  let filtered=allContacts;
+  if(activeContactFilter!=='all')filtered=filtered.filter(c=>c.status===activeContactFilter);
+  if(q)filtered=filtered.filter(c=>(c.first_name+' '+c.last_name+' '+c.email+' '+c.subject+' '+(c.company||'')).toLowerCase().includes(q));
+  renderContactsTable(filtered);
+}
+
+function exportContactCSV(){
+  const headers=['ID','First Name','Last Name','Email','Phone','Company','Subject','Message','Status','Date'];
+  const rows=allContacts.map(c=>[
+    c.id,c.first_name,c.last_name,c.email,c.phone||'',c.company||'',
+    c.subject,(c.message||'').replace(/\n/g,' '),c.status,new Date(c.created_at).toLocaleString('en-IN')
+  ].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','));
+  const csv=[headers.join(','),...rows].join('\n');
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='panther-contacts-'+new Date().toISOString().split('T')[0]+'.csv';
+  a.click();
+}
+// Mobile menu toggle
+function toggleNav(){
+  const menu = document.getElementById('navMenu');
+  const toggle = document.getElementById('navToggle');
+  menu.classList.toggle('show');
+  toggle.classList.toggle('open');
+}
+
+function closeNav(){
+  document.getElementById('navMenu').classList.remove('show');
+  document.getElementById('navToggle').classList.remove('open');
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', e => {
+  const nav = document.getElementById('navbar');
+  if(!nav.contains(e.target)){
+    document.getElementById('navMenu').classList.remove('show');
+    document.getElementById('navToggle').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>

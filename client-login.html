@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Client Portal — Panther Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+/* ── CONFIG: REPLACE WITH YOUR SUPABASE KEYS ── */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#05050A; --black2:#0A0A12; --panel:#12121F; --card:#16162A;
+  --violet:#7B2FBE; --violet2:#9B4FDE; --vivid:#B06EFF; --glow:#C084FF;
+  --gold:#D4AF37; --gold2:#F0D060;
+  --white:#F0ECF8; --muted:#7A7A9A; --faint:#3A3A55;
+  --border:rgba(123,47,190,0.25); --border2:rgba(123,47,190,0.5);
+  --danger:#E24B4A; --success:#1ED778;
+  --glow-sm:0 0 12px rgba(176,110,255,0.3);
+  --glow-md:0 0 28px rgba(176,110,255,0.25),0 0 60px rgba(123,47,190,0.15);
+}
+
+html,body{height:100%;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  display:flex;flex-direction:column;
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+.cursor{position:fixed;width:12px;height:12px;background:var(--vivid);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(176,110,255,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;}
+
+.geo-bg{
+  position:fixed;inset:0;z-index:0;
+  background-image:linear-gradient(rgba(123,47,190,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(123,47,190,0.04) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;
+}
+.geo-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(123,47,190,0.12) 0%,transparent 60%);}
+
+/* ── NAV ── */
+nav{
+  position:relative;z-index:10;
+  background:rgba(5,5,10,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 max(2rem,calc(50% - 660px));
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:.1em;display:flex;align-items:center;gap:10px;}
+.nav-logo span{color:var(--vivid);}
+.nav-logo-claw{width:20px;height:20px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;}
+.claw-line{height:2px;background:linear-gradient(90deg,var(--violet2),var(--vivid));border-radius:2px;}
+.nav-back{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;display:flex;align-items:center;gap:6px;}
+.nav-back:hover{color:var(--vivid);}
+
+/* ── MAIN ── */
+main{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:40px 2rem;position:relative;z-index:1;
+}
+
+.login-wrap{width:100%;max-width:480px;}
+
+.login-header{text-align:center;margin-bottom:40px;}
+.login-gem{
+  width:64px;height:64px;margin:0 auto 20px;
+  background:rgba(123,47,190,0.15);border:1px solid var(--border2);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;box-shadow:var(--glow-md);
+  animation:pulse-gem 3s ease-in-out infinite;
+}
+@keyframes pulse-gem{0%,100%{box-shadow:var(--glow-md);}50%{box-shadow:0 0 40px rgba(176,110,255,0.4),0 0 80px rgba(123,47,190,0.25);}}
+
+.login-title{font-family:'Big Shoulders Display',sans-serif;font-size:36px;font-weight:900;color:var(--white);letter-spacing:.02em;margin-bottom:8px;}
+.login-title span{background:linear-gradient(90deg,var(--vivid),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.login-sub{font-size:14px;color:var(--muted);}
+
+/* ── CARD ── */
+.login-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:4px;
+  box-shadow:var(--glow-md);position:relative;overflow:hidden;
+}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--vivid),var(--gold),var(--vivid),var(--violet));}
+
+.card-body{padding:36px;}
+
+.form-group{margin-bottom:20px;}
+label{display:block;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:7px;}
+.input-wrap{position:relative;}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);}
+input[type="email"],input[type="password"],input[type="text"]{
+  width:100%;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--white);
+  background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:2px;
+  padding:12px 14px 12px 42px;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+input::placeholder{color:var(--faint);}
+input:focus{border-color:var(--vivid);box-shadow:0 0 0 3px rgba(176,110,255,0.1);}
+
+.err-msg{
+  display:none;background:rgba(226,75,74,0.1);border:1px solid rgba(226,75,74,0.3);
+  border-radius:2px;padding:10px 14px;margin-bottom:18px;
+  font-size:12px;color:#F09595;align-items:center;gap:8px;
+}
+.err-msg.show{display:flex;}
+
+.btn-login{
+  width:100%;background:linear-gradient(135deg,var(--violet),var(--violet2));
+  color:var(--white);font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px;border:none;cursor:none;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:box-shadow .2s,filter .2s;box-shadow:var(--glow-sm);
+  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+}
+.btn-login:hover{box-shadow:var(--glow-md);filter:brightness(1.1);}
+.btn-login:disabled{opacity:.6;filter:none;}
+
+.card-foot{
+  padding:16px 36px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.foot-link{font-size:12px;color:var(--muted);text-decoration:none;transition:color .2s;}
+.foot-link:hover{color:var(--vivid);}
+.foot-link span{color:var(--vivid);}
+
+/* ── DASHBOARD (shown after login) ── */
+.dashboard{display:none;animation:fadeUp .6s ease both;}
+.dashboard.show{display:block;}
+.login-wrap.dashboard-mode{max-width:900px;}
+
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;}
+.dash-title{font-family:'Big Shoulders Display',sans-serif;font-size:28px;font-weight:900;color:var(--white);letter-spacing:.02em;}
+.dash-title span{color:var(--vivid);}
+.btn-logout{
+  font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 18px;border:1px solid var(--border);border-radius:2px;cursor:none;
+  transition:color .2s,border-color .2s;background:transparent;font-family:'DM Sans',sans-serif;
+}
+.btn-logout:hover{color:var(--vivid);border-color:var(--border2);}
+
+.status-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:4px;
+  padding:28px;box-shadow:var(--glow-sm);position:relative;overflow:hidden;
+  margin-bottom:20px;
+}
+.status-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--vivid),var(--gold),var(--vivid),var(--violet));}
+
+.status-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.status-label-grp{}
+.status-s-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.status-name{font-family:'Big Shoulders Display',sans-serif;font-size:22px;font-weight:900;color:var(--white);}
+.status-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 18px;border-radius:2px;
+}
+.status-pending{background:rgba(212,175,55,0.12);color:var(--gold2);border:1px solid rgba(212,175,55,0.25);}
+.status-reviewing{background:rgba(123,47,190,0.15);color:var(--vivid);border:1px solid var(--border2);}
+.status-active{background:rgba(30,215,120,0.1);color:var(--success);border:1px solid rgba(30,215,120,0.25);}
+.status-completed{background:rgba(176,110,255,0.15);color:var(--glow);border:1px solid rgba(176,110,255,0.3);}
+.status-dot{width:7px;height:7px;border-radius:50%;animation:pulse-dot 2s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:.5;}}
+
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.detail-item{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:2px;padding:14px 16px;}
+.detail-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:5px;}
+.detail-val{font-size:13px;color:var(--white);}
+
+.desc-block{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:2px;padding:16px;}
+.desc-lbl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px;}
+.desc-txt{font-size:13px;color:var(--muted);line-height:1.7;}
+
+.services-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+.svc-pill{font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--vivid);background:rgba(123,47,190,0.12);border:1px solid var(--border2);padding:4px 12px;border-radius:2px;}
+
+.info-card{
+  background:rgba(123,47,190,0.06);border:1px solid var(--border);border-radius:4px;
+  padding:20px 24px;display:flex;align-items:center;gap:14px;margin-top:20px;
+}
+.info-ico{font-size:20px;}
+.info-txt{font-size:12px;color:var(--muted);line-height:1.65;}
+.info-txt strong{color:var(--white);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+footer{
+  position:relative;z-index:1;
+  text-align:center;padding:24px;
+  border-top:1px solid var(--border);
+  font-size:11px;color:var(--faint);
+}
+footer a{color:var(--muted);text-decoration:none;}
+footer a:hover{color:var(--vivid);}
+
+@media(max-width:600px){
+  .detail-grid{grid-template-columns:1fr 1fr;}
+  .dash-header{flex-direction:column;align-items:flex-start;gap:14px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="cur-ring"></div>
+<div class="geo-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-claw">
+      <div class="claw-line" style="width:14px;"></div>
+      <div class="claw-line" style="width:20px;"></div>
+      <div class="claw-line" style="width:10px;"></div>
+    </div>
+    PANTHER <span>DEV</span>
+  </a>
+  <a href="index.html" class="nav-back">← Back to Site</a>
+</nav>
+
+<main>
+
+  <!-- LOGIN FORM -->
+  <div class="login-wrap" id="login-wrap">
+    <div class="login-header">
+      <div class="login-gem">◆</div>
+      <div class="login-title">CLIENT <span>PORTAL</span></div>
+      <div class="login-sub">Sign in to track your project status</div>
+    </div>
+
+    <div class="login-card">
+      <div class="card-body">
+        <div class="err-msg" id="err-msg">
+          <span>⚠</span> <span id="err-txt">Invalid email or password.</span>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉</span>
+            <input type="email" id="login-email" placeholder="your@email.com" required/>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:28px;">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-password" placeholder="Your password" required/>
+          </div>
+        </div>
+
+        <button class="btn-login" id="login-btn" onclick="handleLogin()">
+          ◆ ACCESS MY PROJECT
+        </button>
+      </div>
+      <div class="card-foot">
+        <a href="index.html#register" class="foot-link">New client? <span>Register here →</span></a>
+        <a href="tenor.gif" class="foot-link">Admin login →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (shown after login) -->
+  <div class="login-wrap dashboard-mode" id="dashboard" style="display:none;">
+    <div class="dash-header">
+      <div class="dash-title">YOUR <span>PROJECT</span></div>
+      <button class="btn-logout" onclick="logout()">◆ SIGN OUT</button>
+    </div>
+
+    <div class="status-card">
+      <div class="status-row">
+        <div class="status-label-grp">
+          <div class="status-s-title">Welcome back</div>
+          <div class="status-name" id="d-name">—</div>
+        </div>
+        <div class="status-badge status-pending" id="d-status-badge">
+          <span class="status-dot" style="background:var(--gold2);"></span>
+          <span id="d-status-txt">Pending</span>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-item">
+          <div class="detail-lbl">Company</div>
+          <div class="detail-val" id="d-company">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-lbl">Timeline</div>
+          <div class="detail-val" id="d-timeline">—</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-lbl">Budget</div>
+          <div class="detail-val" id="d-budget">—</div>
+        </div>
+      </div>
+
+      <div class="desc-block">
+        <div class="desc-lbl">Project Description</div>
+        <div class="desc-txt" id="d-description">—</div>
+      </div>
+
+      <div class="services-list" id="d-services"></div>
+    </div>
+
+    <div class="info-card">
+      <span class="info-ico">◆</span>
+      <div class="info-txt">
+        <strong>What happens next?</strong><br>
+        Our team reviews every brief personally. You'll receive a detailed proposal, timeline, and fixed-price quote via email within 24 hours of registration.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Panther Dev &nbsp;|&nbsp; <a href="index.html">Back to site</a> </p>
+</footer>
+
+<script>
+/* ── SUPABASE CONFIG ── */
+const SUPABASE_URL = 'https://efwsmkmlpwjeacpwbtym.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmd3Nta21scHdqZWFjcHdidHltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNzY4ODgsImV4cCI6MjA4OTg1Mjg4OH0.ui0fJf157YiFfetKAhLcKKNKrSYQaMxPLA7n_jJI03Y';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,input').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';});
+});
+
+/* ── SESSION CHECK ── */
+window.addEventListener('DOMContentLoaded',()=>{
+  const saved = localStorage.getItem('panther_client');
+  if(saved){
+    try{ showDashboard(JSON.parse(saved)); } catch(e){ localStorage.removeItem('panther_client'); }
+  }
+  document.getElementById('login-password').addEventListener('keydown',e=>{if(e.key==='Enter')handleLogin();});
+});
+
+/* ── LOGIN ── */
+async function handleLogin(){
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const password = document.getElementById('login-password').value;
+  const btn = document.getElementById('login-btn');
+  if(!email || !password){ showErr('Please fill in both fields.'); return; }
+  btn.textContent='◆ VERIFYING...'; btn.disabled=true;
+
+  try{
+    const {data,error} = await sb.from('clients').select('*').eq('email',email).eq('password',password).single();
+    if(error||!data){ showErr('Invalid email or password.'); btn.textContent='◆ ACCESS MY PROJECT'; btn.disabled=false; return; }
+    localStorage.setItem('panther_client', JSON.stringify(data));
+    showDashboard(data);
+  } catch(e){
+    showErr('Connection error. Please try again.'); btn.textContent='◆ ACCESS MY PROJECT'; btn.disabled=false;
+  }
+}
+
+function showErr(msg){
+  document.getElementById('err-txt').textContent=msg;
+  document.getElementById('err-msg').classList.add('show');
+}
+
+function showDashboard(client){
+  document.getElementById('login-wrap').style.display='none';
+  const dash=document.getElementById('dashboard');
+  dash.style.display='block';
+
+  document.getElementById('d-name').textContent = client.first_name+' '+client.last_name;
+  document.getElementById('d-company').textContent = client.company || 'N/A';
+  document.getElementById('d-timeline').textContent = client.timeline || 'N/A';
+  document.getElementById('d-budget').textContent = client.budget || 'N/A';
+  document.getElementById('d-description').textContent = client.description || 'No description provided.';
+
+  const statusMap = {
+    pending:   {cls:'status-pending',  txt:'Pending Review',   dot:'var(--gold2)'},
+    reviewing: {cls:'status-reviewing',txt:'Under Review',     dot:'var(--vivid)'},
+    active:    {cls:'status-active',   txt:'In Development',   dot:'var(--success)'},
+    completed: {cls:'status-completed',txt:'Completed',        dot:'var(--glow)'},
+    cancelled: {cls:'status-reviewing',txt:'Cancelled',        dot:'var(--muted)'},
+  };
+  const s = statusMap[client.status] || statusMap.pending;
+  const badge = document.getElementById('d-status-badge');
+  badge.className = 'status-badge '+s.cls;
+  document.getElementById('d-status-txt').textContent = s.txt;
+  badge.querySelector('.status-dot').style.background = s.dot;
+
+  const svcEl = document.getElementById('d-services');
+  svcEl.innerHTML='';
+  if(client.services && client.services.length){
+    client.services.forEach(s=>{ const p=document.createElement('span'); p.className='svc-pill'; p.textContent=s; svcEl.appendChild(p); });
+  }
+}
+
+function logout(){
+  localStorage.removeItem('panther_client');
+  document.getElementById('dashboard').style.display='none';
+  document.getElementById('login-wrap').style.display='block';
+  document.getElementById('login-btn').textContent='◆ ACCESS MY PROJECT';
+  document.getElementById('login-btn').disabled=false;
+  document.getElementById('err-msg').classList.remove('show');
+  document.getElementById('login-email').value='';
+  document.getElementById('login-password').value='';
+}
+</script>
+</body>
+</html>

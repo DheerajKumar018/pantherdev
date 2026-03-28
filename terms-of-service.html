@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Terms of Service — Panther Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;800;900&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#05050A;--black2:#0A0A12;--black3:#0F0F1A;
+  --panel:#12121F;--card:#16162A;
+  --violet:#7B2FBE;--violet2:#9B4FDE;--vivid:#B06EFF;--glow:#C084FF;
+  --gold:#D4AF37;--gold2:#F0D060;
+  --white:#F0ECF8;--muted:#7A7A9A;--faint:#3A3A55;
+  --border:rgba(123,47,190,0.25);--border2:rgba(123,47,190,0.5);
+  --glow-sm:0 0 12px rgba(176,110,255,0.3);
+  --glow-md:0 0 28px rgba(176,110,255,0.25), 0 0 60px rgba(123,47,190,0.15);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--black);color:var(--white);
+  font-size:16px;line-height:1.6;overflow-x:hidden;
+}
+.geo-bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(123,47,190,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(123,47,190,0.04) 1px, transparent 1px);background-size:60px 60px;pointer-events:none;}
+.geo-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123,47,190,0.12) 0%, transparent 60%);}
+
+/* NAV */
+nav{
+  position:relative;z-index:10;
+  background:rgba(5,5,10,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 max(2rem,calc(50% - 660px));
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:.1em;display:flex;align-items:center;gap:10px;}
+.nav-logo span{color:var(--vivid);}
+.nav-logo-claw{width:20px;height:20px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;}
+.claw-line{height:2px;background:linear-gradient(90deg,var(--violet2),var(--vivid));border-radius:2px;}
+.nav-back{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s;display:flex;align-items:center;gap:6px;}
+.nav-back:hover{color:var(--vivid);}
+/* CONTENT */
+main{position:relative;z-index:1;padding:110px max(2rem, calc(50% - 660px)) 80px;min-height:100vh;}
+
+.legal-title{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:clamp(42px,6vw,72px);font-weight:900;
+  letter-spacing:-.02em;line-height:.95;
+  color:var(--white);margin-bottom:2rem;
+  border-bottom:1px solid var(--border);padding-bottom:1.5rem;
+}
+
+.legal-subtitle{font-size:14px;color:var(--muted);margin-bottom:3rem;}
+
+.legal-section{margin-bottom:3rem;}
+.legal-section h2{
+  font-size:20px;font-weight:700;color:var(--vivid);
+  margin-bottom:1rem;letter-spacing:.02em;
+}
+.legal-section h3{
+  font-size:15px;font-weight:600;color:var(--white);
+  margin-top:1.5rem;margin-bottom:.8rem;
+}
+.legal-section p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:1rem;}
+.legal-section ul{margin-left:1.5rem;margin-bottom:1rem;}
+.legal-section li{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:.5rem;}
+
+/* FOOTER */
+footer{
+  background:var(--black);border-top:1px solid var(--border);
+  padding:40px max(2rem, calc(50% - 660px));
+  text-align:center;font-size:12px;color:var(--faint);
+}
+
+@media(max-width:768px){
+  main{padding:80px 2rem 60px;}
+}
+</style>
+</head>
+<body>
+<div class="geo-bg"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-claw">
+      <div class="claw-line" style="width:14px;"></div>
+      <div class="claw-line" style="width:20px;"></div>
+      <div class="claw-line" style="width:10px;"></div>
+    </div>
+    PANTHER <span>DEV</span>
+  </a>
+  <a href="index.html" class="nav-back">← Back to Site</a>
+</nav>
+
+<main>
+  <h1 class="legal-title">Terms of Service</h1>
+  <p class="legal-subtitle">Last updated: March 26, 2026</p>
+
+  <div class="legal-section">
+    <h2>1. Agreement to Terms</h2>
+    <p>By accessing and using the Panther Dev website and services, you accept and agree to be bound by and comply with these Terms of Service. If you do not agree to abide by the above, please do not use this service.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>2. Use License</h2>
+    <p>Permission is granted to temporarily download one copy of the materials (information or software) on Panther Dev's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>
+    <ul>
+      <li>Modifying or copying the materials</li>
+      <li>Using the materials for any commercial purpose or for any public display</li>
+      <li>Attempting to decompile or reverse engineer any software contained on the website</li>
+      <li>Removing any copyright or other proprietary notations from the materials</li>
+      <li>Transferring the materials to another person or "mirroring" the materials on any other server</li>
+      <li>Using the materials for any unlawful purpose or in violation of any laws or regulations</li>
+    </ul>
+  </div>
+
+  <div class="legal-section">
+    <h2>3. Disclaimer</h2>
+    <p>The materials on Panther Dev's website are provided on an 'as is' basis. Panther Dev makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>4. Limitations</h2>
+    <p>In no event shall Panther Dev or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Panther Dev's website, even if Panther Dev or an authorized representative has been notified orally or in writing of the possibility of such damage.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>5. Accuracy of Materials</h2>
+    <p>The materials appearing on Panther Dev's website could include technical, typographical, or photographic errors. Panther Dev does not warrant that any of the materials on its website are accurate, complete, or current. Panther Dev may make changes to the materials contained on its website at any time without notice.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>6. Links</h2>
+    <p>Panther Dev has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by Panther Dev of the site. Use of any such linked website is at the user's own risk.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>7. Modifications</h2>
+    <p>Panther Dev may revise these Terms of Service for its website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these Terms of Service.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>8. Governing Law</h2>
+    <p>These terms and conditions are governed by and construed in accordance with the laws of India, and you irrevocably submit to the exclusive jurisdiction of the courts in that location.</p>
+  </div>
+
+  <div class="legal-section">
+    <h2>9. Contact Information</h2>
+    <p>If you have any questions about these Terms of Service, please <a href="contact.html" style="color:var(--vivid);text-decoration:none;">contact us</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Panther Dev. All rights reserved.</p>
+</footer>
+</body>
+</html>
