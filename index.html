@@ -1488,57 +1488,83 @@ function togChk(el){el.classList.toggle('on');const cb=el.querySelector('input')
 /* Budget */
 /* Submit */
 const SUPABASE_URL = 'https://efwsmkmlpwjeacpwbtym.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmd3Nta21scHdqZWFjcHdidHltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNzY4ODgsImV4cCI6MjA4OTg1Mjg4OH0.ui0fJf157YiFfetKAhLcKKNKrSYQaMxPLA7n_jJI03Y';
+const SUPABASE_ANON_KEY = 'esb_publishable_cOQ1wq5bf9ThwpKBEMp7dA_ssULCTgm';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-async function handleSub(e){
+
+async function handleSub(e) {
   e.preventDefault();
+
   const form = document.getElementById('bp-form');
   const btn = document.getElementById('sub-btn');
-  
-  // Get selected services
-  const services = Array.from(document.querySelectorAll('.svc-chk.on'))
-    .map(el => el.querySelector('.chk-lbl').textContent);
-    
+
+  const textInputs = form.querySelectorAll('input[type="text"]');
+
+  const services = Array.from(
+    document.querySelectorAll('.svc-chk.on')
+  ).map(el => el.querySelector('.chk-lbl').textContent);
+
   const clientData = {
-    first_name: form.querySelectorAll('input[type="text"]')[0].value,
-    last_name: form.querySelectorAll('input[type="text"]')[1].value,
-    email: form.querySelector('input[type="email"]').value,
-    phone: form.querySelector('input[type="tel"]').value || '',
-    company: form.querySelectorAll('input[type="text"]')[2].value || '',
+    first_name: textInputs[0].value.trim(),
+    last_name: textInputs[1].value.trim(),
+    email: form.querySelector('input[type="email"]').value.trim(),
+    phone: form.querySelector('input[type="tel"]').value.trim() || '',
+    company: textInputs[2].value.trim() || '',
     timeline: form.querySelector('select').value,
-    password: form.querySelector('input[type="password"]').value,
     services: services,
-    description: form.querySelector('textarea').value,
-    status: 'pending',
-    created_at: new Date().toISOString()
+    description: form.querySelector('textarea').value.trim()
   };
-  
+
+  const password = form.querySelector('input[type="password"]').value;
+
   btn.textContent = '◆ FORGING...';
   btn.disabled = true;
-  
+
   try {
-    const { data, error } = await sb.from('clients').insert([clientData]);
-    
+    const { data, error } = await sb.auth.signUp({
+      email: clientData.email,
+      password: password,
+      options: {
+        emailRedirectTo: `${window.location.origin}/client-login.html`,
+        data: {
+          first_name: clientData.first_name,
+          last_name: clientData.last_name,
+          phone: clientData.phone,
+          company: clientData.company,
+          timeline: clientData.timeline,
+          services: clientData.services,
+          description: clientData.description
+        }
+      }
+    });
+
     if (error) {
-      console.error('Error saving:', error);
-      alert('Error submitting. Please try again.');
-      btn.textContent = '◆ SUBMIT PROJECT';
-      btn.disabled = false;
+      console.error('Signup error:', error);
+      alert(error.message);
       return;
     }
-    
-    console.log('Client registered:', data);
+
+    if (data.user && !data.session) {
+      alert(
+        'Registration received! Please check your email to verify your account before logging in.'
+      );
+    } else {
+      alert('Registration successful!');
+    }
+
     document.getElementById('form-wrap').style.display = 'none';
     document.getElementById('success-panel').classList.add('show');
     form.reset();
-  } catch(e) {
-    console.error('Exception:', e);
+
+  } catch (err) {
+    console.error('Registration error:', err);
     alert('Connection error. Please try again.');
+  } finally {
     btn.textContent = '◆ SUBMIT PROJECT';
     btn.disabled = false;
   }
 }
+
 
 /* ── CONTACTS FUNCTIONALITY ── */
 let allContacts=[], activeContactFilter='all';
