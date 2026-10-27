@@ -262,7 +262,6 @@ footer a:hover{color:var(--vivid);}
       </div>
       <div class="card-foot">
         <a href="index.html#register" class="foot-link">New client? <span>Register here →</span></a>
-        <a href="tenor.gif" class="foot-link">Admin login →</a>
       </div>
     </div>
   </div>
@@ -327,92 +326,204 @@ footer a:hover{color:var(--vivid);}
 <script>
 /* ── SUPABASE CONFIG ── */
 const SUPABASE_URL = 'https://efwsmkmlpwjeacpwbtym.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmd3Nta21scHdqZWFjcHdidHltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNzY4ODgsImV4cCI6MjA4OTg1Mjg4OH0.ui0fJf157YiFfetKAhLcKKNKrSYQaMxPLA7n_jJI03Y';
+const SUPABASE_ANON_KEY = 'sb_publishable_cOQ1wq5bf9ThwpKBEMp7dA_ssULCTgm';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* ── CURSOR ── */
-const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-(function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
-document.querySelectorAll('a,button,input').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';});
-  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';});
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
 });
 
-/* ── SESSION CHECK ── */
-window.addEventListener('DOMContentLoaded',()=>{
-  const saved = localStorage.getItem('panther_client');
-  if(saved){
-    try{ showDashboard(JSON.parse(saved)); } catch(e){ localStorage.removeItem('panther_client'); }
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,input').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.width = '18px';
+    cur.style.height = '18px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.width = '12px';
+    cur.style.height = '12px';
+  });
+});
+
+/* ── SESSION RESTORE ── */
+window.addEventListener('DOMContentLoaded', async () => {
+  document.getElementById('login-password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleLogin();
+  });
+
+  const { data, error } = await sb.auth.getSession();
+  if (error) {
+    console.error('Session check failed:', error);
+    return;
   }
-  document.getElementById('login-password').addEventListener('keydown',e=>{if(e.key==='Enter')handleLogin();});
+
+  if (data.session?.user) {
+    await loadClientProject(data.session.user);
+  }
 });
 
-/* ── LOGIN ── */
-async function handleLogin(){
+/* ── LOGIN WITH SUPABASE AUTH ── */
+async function handleLogin() {
   const email = document.getElementById('login-email').value.trim().toLowerCase();
   const password = document.getElementById('login-password').value;
   const btn = document.getElementById('login-btn');
-  if(!email || !password){ showErr('Please fill in both fields.'); return; }
-  btn.textContent='◆ VERIFYING...'; btn.disabled=true;
 
-  try{
-    const {data,error} = await sb.from('clients').select('*').eq('email',email).eq('password',password).single();
-    if(error||!data){ showErr('Invalid email or password.'); btn.textContent='◆ ACCESS MY PROJECT'; btn.disabled=false; return; }
-    localStorage.setItem('panther_client', JSON.stringify(data));
-    showDashboard(data);
-  } catch(e){
-    showErr('Connection error. Please try again.'); btn.textContent='◆ ACCESS MY PROJECT'; btn.disabled=false;
+  document.getElementById('err-msg').classList.remove('show');
+
+  if (!email || !password) {
+    showErr('Please fill in both fields.');
+    return;
+  }
+
+  btn.textContent = '◆ VERIFYING...';
+  btn.disabled = true;
+
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({ 
+    email: email.trim(),
+    password: password });
+
+    if (error) {
+      console.error('Supabase sign-in error:', error);
+      showErr(
+        error.message.toLowerCase().includes('email not confirmed')
+          ? 'Please verify your email address before signing in.'
+          : 'Invalid email or password.'
+      );
+      return;
+    }
+
+    if (!data.user) {
+      showErr('Unable to sign in. Please try again.');
+      return;
+    }
+
+    await loadClientProject(data.user);
+  } catch (err) {
+    console.error('Login error:', err);
+    showErr('Connection error. Please try again.');
+  } finally {
+    btn.textContent = '◆ ACCESS MY PROJECT';
+    btn.disabled = false;
   }
 }
 
-function showErr(msg){
-  document.getElementById('err-txt').textContent=msg;
+/* ── LOAD ONLY THE SIGNED-IN CLIENT'S PROJECT ── */
+async function loadClientProject(user) {
+  try {
+    const { data: project, error } = await sb
+      .from('client_projects')
+      .select('user_id, first_name, last_name, company, timeline, services, description, status, created_at')
+      .eq('user_id', user.id)
+      .single();
+
+    if (error || !project) {
+      console.error('Project lookup failed:', error);
+      showErr('Your account is signed in, but the project record could not be found. Please contact PantherDev.');
+      document.getElementById('login-wrap').style.display = 'block';
+      document.getElementById('dashboard').style.display = 'none';
+      return;
+    }
+
+    showDashboard(project);
+  } catch (err) {
+    console.error('Project loading error:', err);
+    showErr('Could not load your project details. Please try again.');
+  }
+}
+
+function showErr(msg) {
+  document.getElementById('err-txt').textContent = msg;
   document.getElementById('err-msg').classList.add('show');
 }
 
-function showDashboard(client){
-  document.getElementById('login-wrap').style.display='none';
-  const dash=document.getElementById('dashboard');
-  dash.style.display='block';
+function showDashboard(client) {
+  document.getElementById('err-msg').classList.remove('show');
+  document.getElementById('login-wrap').style.display = 'none';
 
-  document.getElementById('d-name').textContent = client.first_name+' '+client.last_name;
+  const dash = document.getElementById('dashboard');
+  dash.style.display = 'block';
+
+  // Use textContent for database values so they are displayed as text, not HTML.
+  document.getElementById('d-name').textContent =
+    [client.first_name, client.last_name].filter(Boolean).join(' ') || 'Client';
   document.getElementById('d-company').textContent = client.company || 'N/A';
   document.getElementById('d-timeline').textContent = client.timeline || 'N/A';
-  document.getElementById('d-budget').textContent = client.budget || 'N/A';
-  document.getElementById('d-description').textContent = client.description || 'No description provided.';
+  // The current client_projects schema does not include a budget column.
+  document.getElementById('d-budget').textContent = 'Discuss during proposal';
+  document.getElementById('d-description').textContent =
+    client.description || 'No description provided.';
 
   const statusMap = {
-    pending:   {cls:'status-pending',  txt:'Pending Review',   dot:'var(--gold2)'},
-    reviewing: {cls:'status-reviewing',txt:'Under Review',     dot:'var(--vivid)'},
-    active:    {cls:'status-active',   txt:'In Development',   dot:'var(--success)'},
-    completed: {cls:'status-completed',txt:'Completed',        dot:'var(--glow)'},
-    cancelled: {cls:'status-reviewing',txt:'Cancelled',        dot:'var(--muted)'},
+    pending:   { cls: 'status-pending',   txt: 'Pending Review', dot: 'var(--gold2)' },
+    reviewing: { cls: 'status-reviewing', txt: 'Under Review',   dot: 'var(--vivid)' },
+    active:    { cls: 'status-active',    txt: 'In Development', dot: 'var(--success)' },
+    completed: { cls: 'status-completed', txt: 'Completed',      dot: 'var(--glow)' },
+    cancelled: { cls: 'status-reviewing', txt: 'Cancelled',      dot: 'var(--muted)' }
   };
-  const s = statusMap[client.status] || statusMap.pending;
-  const badge = document.getElementById('d-status-badge');
-  badge.className = 'status-badge '+s.cls;
-  document.getElementById('d-status-txt').textContent = s.txt;
-  badge.querySelector('.status-dot').style.background = s.dot;
 
-  const svcEl = document.getElementById('d-services');
-  svcEl.innerHTML='';
-  if(client.services && client.services.length){
-    client.services.forEach(s=>{ const p=document.createElement('span'); p.className='svc-pill'; p.textContent=s; svcEl.appendChild(p); });
+  const status = statusMap[client.status] || statusMap.pending;
+  const badge = document.getElementById('d-status-badge');
+  badge.className = 'status-badge ' + status.cls;
+  document.getElementById('d-status-txt').textContent = status.txt;
+  badge.querySelector('.status-dot').style.background = status.dot;
+
+  const servicesEl = document.getElementById('d-services');
+  servicesEl.replaceChildren();
+
+  let services = client.services;
+  if (typeof services === 'string') {
+    try { services = JSON.parse(services); } catch (_) { services = []; }
+  }
+
+  if (Array.isArray(services)) {
+    services.forEach(service => {
+      const pill = document.createElement('span');
+      pill.className = 'svc-pill';
+      pill.textContent = String(service);
+      servicesEl.appendChild(pill);
+    });
   }
 }
 
-function logout(){
-  localStorage.removeItem('panther_client');
-  document.getElementById('dashboard').style.display='none';
-  document.getElementById('login-wrap').style.display='block';
-  document.getElementById('login-btn').textContent='◆ ACCESS MY PROJECT';
-  document.getElementById('login-btn').disabled=false;
-  document.getElementById('err-msg').classList.remove('show');
-  document.getElementById('login-email').value='';
-  document.getElementById('login-password').value='';
+/* ── SIGN OUT ── */
+async function logout() {
+  const btn = document.querySelector('.btn-logout');
+  if (btn) btn.disabled = true;
+
+  try {
+    const { error } = await sb.auth.signOut();
+    if (error) {
+      console.error('Sign-out error:', error);
+      showErr('Could not sign out. Please try again.');
+      return;
+    }
+
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('login-wrap').style.display = 'block';
+    document.getElementById('login-btn').textContent = '◆ ACCESS MY PROJECT';
+    document.getElementById('login-btn').disabled = false;
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-password').value = '';
+    document.getElementById('err-msg').classList.remove('show');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 </script>
-</body>
-</html>
+

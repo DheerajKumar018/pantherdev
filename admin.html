@@ -469,7 +469,7 @@ input:focus{border-color:var(--vivid);box-shadow:0 0 0 3px rgba(176,110,255,0.1)
       <span>PANTHER</span> <span style="color:var(--vivid);">STUDIO</span>
     </a>
     <nav class="sb-nav">
-      <a href="#" class="sb-link active" onclick="showSection('clients');return false;">
+      <a href="#" class="sb-link active" onclick="showSection('client_projects');return false;">
         <span class="sb-link-icon">◆</span>
         <span>All Clients</span>
       </a>
@@ -706,7 +706,7 @@ input:focus{border-color:var(--vivid);box-shadow:0 0 0 3px rgba(176,110,255,0.1)
 <script>
 /* ── SUPABASE CONFIG — REPLACE WITH YOUR VALUES ── */
 const SUPABASE_URL = 'https://efwsmkmlpwjeacpwbtym.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVmd3Nta21scHdqZWFjcHdidHltIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNzY4ODgsImV4cCI6MjA4OTg1Mjg4OH0.ui0fJf157YiFfetKAhLcKKNKrSYQaMxPLA7n_jJI03Y';
+const SUPABASE_ANON_KEY = 'sb_publishable_cOQ1wq5bf9ThwpKBEMp7dA_ssULCTgm';
 
 /* ── ADMIN CREDENTIALS — CHANGE THESE! ── */
 const ADMIN_USERNAME = 'panther';
@@ -736,15 +736,39 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('admin-pass').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin();});
 });
 
-function adminLogin(){
-  const u=document.getElementById('admin-user').value.trim();
-  const p=document.getElementById('admin-pass').value;
-  if(u===ADMIN_USERNAME && p===ADMIN_PASSWORD){
-    localStorage.setItem('panther_admin','true');
-    document.getElementById('gate-err').classList.remove('show');
+async function adminLogin() {
+  const email = document.getElementById('admin-user').value.trim();
+  const password = document.getElementById('admin-pass').value;
+  const errorBox = document.getElementById('gate-err');
+
+  try {
+    const { data, error } = await sb.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    const { data: membership, error: membershipError } =
+      await sb
+        .from('admin_users')
+        .select('user_id')
+        .eq('user_id', data.user.id)
+        .maybeSingle();
+
+    if (membershipError) throw membershipError;
+
+    if (!membership) {
+      await sb.auth.signOut();
+      throw new Error('This account is not authorized as an admin.');
+    }
+
+    errorBox.classList.remove('show');
     showDashboard();
-  } else {
-    document.getElementById('gate-err').classList.add('show');
+  } catch (error) {
+    console.error('Admin login failed:', error);
+    errorBox.textContent = error.message;
+    errorBox.classList.add('show');
   }
 }
 
@@ -754,25 +778,54 @@ function showDashboard(){
   loadClients();
 }
 
-function adminLogout(){
-  localStorage.removeItem('panther_admin');
-  document.getElementById('dashboard').style.display='none';
-  document.getElementById('gate').style.display='flex';
-  document.getElementById('admin-user').value='';
-  document.getElementById('admin-pass').value='';
+async function adminLogout() {
+  await sb.auth.signOut();
+
+  document.getElementById('dashboard').style.display = 'none';
+  document.getElementById('gate').style.display = 'flex';
+  document.getElementById('admin-user').value = '';
+  document.getElementById('admin-pass').value = '';
 }
 
 /* ── LOAD CLIENTS ── */
-async function loadClients(){
-  document.getElementById('table-body').innerHTML='<div class="loading-row"><div class="loading-dot"></div><div class="loading-dot"></div><div class="loading-dot"></div></div>';
-  try{
-    const {data,error}=await sb.from('clients').select('*').order('created_at',{ascending:false});
-    if(error) throw error;
-    allClients=data||[];
+async function loadClients() {
+  const body = document.getElementById('table-body');
+
+  body.innerHTML =
+    '<div class="loading-row">Loading client data...</div>';
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await sb.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error('Please sign in with your admin account.');
+    }
+
+    const { data, error } = await sb
+      .from('client_projects')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) throw error;
+
+    allClients = data || [];
     updateStats();
     renderTable(allClients);
-  } catch(e){
-    document.getElementById('table-body').innerHTML='<div class="loading-row" style="color:var(--muted);font-size:13px;">⚠ Could not load data. Check your Supabase config.</div>';
+
+    console.log('Clients loaded successfully:', allClients.length);
+  } catch (error) {
+    console.error('Failed to load client projects:', error);
+
+    body.innerHTML = `
+      <div class="loading-row"
+           style="color:#F09595;font-size:13px;">
+        Failed to load client data:
+        ${escHtml(error.message || 'Unknown error')}
+      </div>
+    `;
   }
 }
 
@@ -806,7 +859,7 @@ function renderTable(clients){
       <div class="td email">${escHtml(c.email)}</div>
       <div class="td company">${escHtml(c.company||'—')}</div>
       <div class="td" style="font-size:12px;">${escHtml(svcs)}</div>
-      <div class="td" style="font-size:12px;">${escHtml(c.budget||'—')}</div>
+      <div class="td" style="font-size:12px;">${escHtml(c.description || '—')}</div>
       <div class="td" style="font-size:12px;">${escHtml(c.timeline||'—')}</div>
       <div class="td"><span class="status-pill ${p.cls}"><span class="pill-dot" style="background:${p.dot};"></span>${p.txt}</span></div>
       <div class="td"><button class="view-btn" onclick="event.stopPropagation();openModal('${c.id}')">View →</button></div>
@@ -860,19 +913,57 @@ function closeModal(e){if(e.target===document.getElementById('modal'))closeModal
 function closeModalBtn(){document.getElementById('modal').classList.remove('open');currentClientId=null;}
 
 /* ── SAVE STATUS ── */
-async function saveStatus(){
-  if(!currentClientId) return;
-  const newStatus=document.getElementById('m-status-select').value;
-  try{
-    const {error}=await sb.from('clients').update({status:newStatus}).eq('id',currentClientId);
-    if(error) throw error;
-    const idx=allClients.findIndex(c=>c.id===currentClientId);
-    if(idx>-1) allClients[idx].status=newStatus;
-    updateStats(); applyFilters();
-    document.getElementById('save-ok').classList.add('show');
-    setTimeout(()=>document.getElementById('save-ok').classList.remove('show'),2500);
-  } catch(e){ alert('Failed to save. Check Supabase connection.'); }
+
+async function saveStatus() {
+  if (!currentClientId) {
+    alert("Please select a client first.");
+    return;
+  }
+
+  const newStatus =
+    document.getElementById("m-status-select").value;
+
+  try {
+    const { data, error } = await sb
+      .from("client_projects")
+      .update({ status: newStatus })
+      .eq("id", currentClientId)
+      .select("id, status");
+
+    if (error) {
+      console.error("Supabase update error:", error);
+      alert("Failed to save: " + error.message);
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      alert("No record updated. Check your admin permissions.");
+      return;
+    }
+
+    const idx = allClients.findIndex(
+      c => c.id === currentClientId
+    );
+
+    if (idx !== -1) {
+      allClients[idx].status = newStatus;
+    }
+
+    updateStats();
+    applyFilters();
+
+    document.getElementById("save-ok").classList.add("show");
+
+    setTimeout(() => {
+      document.getElementById("save-ok").classList.remove("show");
+    }, 2500);
+
+  } catch (e) {
+    console.error("Unexpected error:", e);
+    alert("Failed to save: " + e.message);
+  }
 }
+
 
 /* ── EXPORT CSV ── */
 function exportCSV(){
@@ -1032,9 +1123,9 @@ function applyContactFilters(){
 /* ── KEYBOARD ── */
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModalBtn(); });
 function showSection(section){
-  document.getElementById('stats-row').parentElement.style.display=section==='clients'?'block':'none';
-  document.querySelectorAll('.filters-bar')[0].style.display=section==='clients'?'flex':'none';
-  document.querySelector('.table-wrap').style.display=section==='clients'?'block':'none';
+  document.getElementById('stats-row').parentElement.style.display=section==='client_projects'?'block':'none';
+  document.querySelectorAll('.filters-bar')[0].style.display=section==='client_projects'?'flex':'none';
+  document.querySelector('.table-wrap').style.display=section==='client_projects'?'block':'none';
   
   document.getElementById('contacts-section').style.display=section==='contacts'?'block':'none';
   
